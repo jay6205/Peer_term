@@ -119,7 +119,6 @@ export default function Navbar({ booted }) {
             <line x1="15" y1="17" x2="19" y2="17" stroke="var(--signal)" strokeWidth="2" strokeLinecap="square" />
           </svg>
           <span className="nav-wordmark">PeerTerm</span>
-          <span className="nav-ver">v1.0</span>
         </button>
 
         <nav className={`nav-links ${menuOpen ? 'nav-links--open' : ''}`} aria-label="Primary">

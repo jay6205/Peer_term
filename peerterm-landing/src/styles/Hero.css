@@ -17,8 +17,32 @@
   margin-bottom: 40px;
 }
 
-.hero-eyebrow {
-  margin-bottom: 16px;
+.hero-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--signal-text);
+  padding: 6px 12px;
+  border: 1px solid var(--signal-line);
+  background: var(--signal-dim);
+  border-radius: var(--radius-xs);
+  margin-bottom: 22px;
+}
+
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 10px var(--signal);
+  animation: pulseGlow 1.8s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
 }
 
 .hero-headline {

@@ -136,7 +136,7 @@ export default function CTA() {
       <div className="container">
         <div className="cta-box panel-tech cta-reveal">
           <div className="cta-copy">
-            <div className="eyebrow">Get started</div>
+            <div className="eyebrow">READY TO CONNECT</div>
             <h2 className="section-heading">Start a session in one command</h2>
             <p className="section-lead">
               Open source, zero signups, end-to-end encrypted. Click any node in the mesh to trace

@@ -130,7 +130,7 @@ export default function HowItWorks() {
       <div className="container">
         <div className="section-header pipe-reveal">
           <div>
-            <div className="eyebrow">04 · Protocol</div>
+            <div className="eyebrow">04 // PROTOCOL PIPELINE · SCROLL-SYNCED</div>
             <h2 className="section-heading">Three steps, under ten seconds</h2>
           </div>
           <p className="section-lead">

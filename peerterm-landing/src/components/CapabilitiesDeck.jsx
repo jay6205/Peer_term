@@ -293,7 +293,7 @@ export default function CapabilitiesDeck() {
       <div className="container">
         <div className="section-header deck-reveal">
           <div>
-            <div className="eyebrow">03 · Capabilities</div>
+            <div className="eyebrow">03 // MODULAR CAPABILITIES · AUTOLAYOUT</div>
             <h2 className="section-heading">Built like a CLI tool, not a suite</h2>
           </div>
 

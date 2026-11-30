@@ -161,7 +161,7 @@ export default function Hero({ booted }) {
         tl.add(badgeTextRef.current, {
           opacity: [0, 1],
           textContent: scrambleText({
-            text: '01 · WebRTC P2P · AES-256-GCM · Zero viewer install',
+            text: 'WEBRTC P2P · AES-256-GCM · ZERO VIEWER INSTALL',
             chars: '0-9A-F·_',
             revealRate: 65,
             settleDuration: 200,
@@ -369,9 +369,10 @@ export default function Hero({ booted }) {
         {/* Top editorial + spec summary */}
         <div className="hero-top">
           <div className="hero-copy">
-            <div className="eyebrow hero-eyebrow">
-              <span ref={badgeTextRef}>
-                01 · WebRTC P2P · AES-256-GCM · Zero viewer install
+            <div className="hero-status-pill">
+              <span className="pulse-dot" />
+              <span ref={badgeTextRef} className="mono">
+                WEBRTC P2P · AES-256-GCM · ZERO VIEWER INSTALL
               </span>
             </div>
 

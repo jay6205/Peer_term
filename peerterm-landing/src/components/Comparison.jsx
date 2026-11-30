@@ -104,7 +104,7 @@ export default function Comparison() {
       <div className="container">
         <div className="section-header cmp-reveal">
           <div>
-            <div className="eyebrow">05 · Comparison</div>
+            <div className="eyebrow">05 // FEATURE COMPARISON · AUTOLAYOUT</div>
             <h2 className="section-heading">Side-by-side comparison</h2>
           </div>
 

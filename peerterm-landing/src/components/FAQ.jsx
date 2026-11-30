@@ -108,7 +108,7 @@ export default function FAQ() {
       <div className="container">
         <div className="section-header faq-reveal">
           <div>
-            <div className="eyebrow">06 · Questions</div>
+            <div className="eyebrow">06 // TECHNICAL FAQ</div>
             <h2 className="section-heading">Security and deployment questions</h2>
           </div>
           <p className="section-lead">

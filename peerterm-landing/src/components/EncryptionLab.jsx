@@ -242,7 +242,7 @@ export default function EncryptionLab() {
       <div className="container">
         <div className="section-header lab-reveal">
           <div>
-            <div className="eyebrow">02 · Tunnel lab</div>
+            <div className="eyebrow">02 // INTERACTIVE TUNNEL LAB</div>
             <h2 className="section-heading">Drag the network rail, inspect the wire</h2>
           </div>
           <p className="section-lead">
