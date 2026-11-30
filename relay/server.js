@@ -585,7 +585,7 @@ const server = http.createServer((req, res) => {
     <p>This relay server is running and accepting connections.</p>
     <p>Connect your host agent with:<br><code>--relay ${req.headers.host ? (req.connection.encrypted ? 'wss' : 'ws') + '://' + req.headers.host : 'this server'}</code></p>
     <p style="margin-top:1.5rem; font-size:0.85rem;">
-      <a href="/health">Health Check</a>
+      <a href="https://peerterm.dhananjaybalekar.in/">Learn more</a> &middot; <a href="/health">Health Check</a>
     </p>
   </div>
 </body>
