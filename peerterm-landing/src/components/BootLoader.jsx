@@ -38,7 +38,7 @@ export default function BootLoader({ onCurtainStart, onComplete }) {
       }, 0)
         .add('.boot-status', {
           textContent: scrambleText({
-            text: 'ECDH P-256 // AES-256-GCM // READY',
+            text: 'ECDH P-256 · AES-256-GCM · Ready',
             chars: '0-9A-F/._',
             revealRate: 55,
             settleDuration: 180,
@@ -110,7 +110,7 @@ export default function BootLoader({ onCurtainStart, onComplete }) {
         </svg>
 
         <div className="boot-meta">
-          <span className="boot-label">PEERTERM // SYS.INIT</span>
+          <span className="boot-label">PeerTerm · Sys.init</span>
           <span className="boot-percent">000%</span>
         </div>
 
@@ -118,8 +118,8 @@ export default function BootLoader({ onCurtainStart, onComplete }) {
           <div className="boot-progress-fill" />
         </div>
 
-        <div className="boot-status">NEGOTIATING KEYS...</div>
-        <div className="boot-skip">click anywhere to skip</div>
+        <div className="boot-status">Negotiating keys...</div>
+        <div className="boot-skip">Click anywhere to skip</div>
       </div>
     </div>
   );

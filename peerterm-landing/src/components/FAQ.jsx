@@ -23,7 +23,7 @@ const FAQS = [
   },
   {
     q: 'How is PeerTerm different from tmate?',
-    a: 'tmate requires viewers to have an SSH client configured and terminates SSH sessions at its relay servers. PeerTerm works in any browser with zero setup, enforces true client-side E2EE, uses direct WebRTC P2P when available, and adds 100MB encrypted file uploads plus live read-only toggling.',
+    a: 'tmate requires viewers to have an SSH client configured and terminates SSH sessions at its relay servers. PeerTerm works in any browser with zero setup, enforces true client-side E2EE, uses direct WebRTC P2P when available, and adds 100 MB encrypted file uploads plus live read-only toggling.',
   },
 ];
 
@@ -40,24 +40,24 @@ function FAQRow({ faq, idx, isOpen, onToggle }) {
       animate(body, {
         height: [0, body.scrollHeight],
         opacity: [0, 1],
-        duration: 460,
+        duration: 420,
         ease: createSpring({ stiffness: 200, damping: 22 }),
       });
       animate(icon, {
         rotate: 45,
-        duration: 320,
+        duration: 300,
         ease: createSpring({ stiffness: 260, damping: 18 }),
       });
     } else {
       animate(body, {
         height: 0,
         opacity: 0,
-        duration: 280,
+        duration: 260,
         ease: 'outExpo',
       });
       animate(icon, {
         rotate: 0,
-        duration: 280,
+        duration: 260,
         ease: 'outExpo',
       });
     }
@@ -66,10 +66,10 @@ function FAQRow({ faq, idx, isOpen, onToggle }) {
   return (
     <div className={`faq-row panel-tech faq-reveal ${isOpen ? 'is-open' : ''}`}>
       <button type="button" className="faq-trigger" onClick={onToggle} aria-expanded={isOpen}>
-        <span className="faq-index mono">{String(idx + 1).padStart(2, '0')}</span>
+        <span className="faq-index mono tabular">{String(idx + 1).padStart(2, '0')}</span>
         <span className="faq-question">{faq.q}</span>
         <span ref={iconRef} className="faq-icon">
-          <Plus size={16} />
+          <Plus size={16} strokeWidth={1.5} />
         </span>
       </button>
       <div ref={bodyRef} className="faq-body" style={{ height: 0, opacity: 0, overflow: 'hidden' }}>
@@ -89,9 +89,9 @@ export default function FAQ() {
     const scope = createScope({ root: sectionRef }).add(() => {
       animate('.faq-reveal', {
         opacity: [0, 1],
-        y: [22, 0],
-        delay: stagger(65),
-        duration: 680,
+        y: [20, 0],
+        delay: stagger(60),
+        duration: 640,
         ease: 'outExpo',
         autoplay: onScroll({
           target: sectionRef.current,
@@ -108,8 +108,8 @@ export default function FAQ() {
       <div className="container">
         <div className="section-header faq-reveal">
           <div>
-            <div className="eyebrow">06 // TECHNICAL FAQ</div>
-            <h2 className="section-heading">Security &amp; deployment questions.</h2>
+            <div className="eyebrow">06 · Questions</div>
+            <h2 className="section-heading">Security and deployment questions</h2>
           </div>
           <p className="section-lead">
             Straight answers on cryptography, firewall traversal, self-hosting, and permissions.

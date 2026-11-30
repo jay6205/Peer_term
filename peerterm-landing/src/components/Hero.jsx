@@ -51,10 +51,10 @@ const COMMAND_PRESETS = [
 
 const INITIAL_HISTORY = [
   { kind: 'cmd', text: 'npx peer-term' },
-  { kind: 'ok', text: '⬡ PeerTerm v1.0.0 · PTY attached (/bin/zsh)' },
-  { kind: 'ok', text: '✓ ECDH P-256 + AES-256-GCM session keys ready' },
-  { kind: 'code', text: 'SESSION CODE: 847 291' },
-  { kind: 'ok', text: '✓ Peer joined via WebRTC DataChannel (direct)' },
+  { kind: 'ok', text: 'PeerTerm v1.0.0 · PTY attached (/bin/zsh)' },
+  { kind: 'ok', text: 'ECDH P-256 + AES-256-GCM session keys ready' },
+  { kind: 'code', text: 'Session code: 847 291' },
+  { kind: 'ok', text: 'Peer joined via WebRTC DataChannel (direct)' },
 ];
 
 export default function Hero({ booted }) {
@@ -142,7 +142,7 @@ export default function Hero({ booted }) {
     });
   }, []);
 
-  // Boot-synced Hero Entrance with official Anime.js splitText + scrambleText + createTimeline
+  // Boot-synced Hero Entrance with Anime.js splitText + scrambleText + createTimeline
   useEffect(() => {
     if (!booted) return;
 
@@ -161,7 +161,7 @@ export default function Hero({ booted }) {
         tl.add(badgeTextRef.current, {
           opacity: [0, 1],
           textContent: scrambleText({
-            text: 'WEBRTC P2P · AES-256-GCM · ZERO VIEWER INSTALL',
+            text: '01 · WebRTC P2P · AES-256-GCM · Zero viewer install',
             chars: '0-9A-F·_',
             revealRate: 65,
             settleDuration: 200,
@@ -174,36 +174,36 @@ export default function Hero({ booted }) {
         tl.add(split.chars, {
           y: ['115%', '0%'],
           opacity: [0, 1],
-          delay: stagger(16),
-          duration: 680,
+          delay: stagger(14),
+          duration: 640,
           ease: 'outExpo',
         }, 80);
       }
 
       tl.add('.hero-fade', {
         opacity: [0, 1],
-        y: [22, 0],
-        delay: stagger(75),
-        duration: 700,
-      }, 280)
+        y: [16, 0],
+        delay: stagger(60),
+        duration: 620,
+      }, 240)
         .add('.workbench-shell', {
           opacity: [0, 1],
-          y: [30, 0],
-          scale: [0.97, 1],
-          duration: 850,
+          y: [24, 0],
+          scale: [0.98, 1],
+          duration: 760,
           ease: createSpring({ stiffness: 160, damping: 20 }),
-        }, 360)
+        }, 320)
         .add('.draggable-win', {
           opacity: [0, 1],
-          y: [20, 0],
-          delay: stagger(130),
-          duration: 720,
+          y: [16, 0],
+          delay: stagger(110),
+          duration: 660,
           ease: createSpring({ stiffness: 190, damping: 18 }),
           onComplete: () => {
             updateCable();
             firePacket();
           },
-        }, 520);
+        }, 460);
     });
 
     return () => scope.revert();
@@ -219,7 +219,7 @@ export default function Hero({ booted }) {
     const hostDrag = createDraggable(hostEl, {
       trigger: '.host-drag-handle',
       container: stage,
-      containerPadding: 14,
+      containerPadding: 16,
       containerFriction: 0.72,
       releaseEase: createSpring({ stiffness: 180, damping: 16 }),
       cursor: { onHover: 'grab', onGrab: 'grabbing' },
@@ -239,7 +239,7 @@ export default function Hero({ booted }) {
     const viewerDrag = createDraggable(viewerEl, {
       trigger: '.viewer-drag-handle',
       container: stage,
-      containerPadding: 14,
+      containerPadding: 16,
       containerFriction: 0.72,
       releaseEase: createSpring({ stiffness: 180, damping: 16 }),
       cursor: { onHover: 'grab', onGrab: 'grabbing' },
@@ -291,8 +291,8 @@ export default function Hero({ booted }) {
     if (viewerCipherRef.current) {
       animate(viewerCipherRef.current, {
         textContent: scrambleText({
-          text: `DECRYPTED · ${preset.cmd.split(' ')[0].toUpperCase()}`,
-          chars: '0-9A-F',
+          text: `Decrypted · ${preset.cmd.split(' ')[0]}`,
+          chars: '0-9a-zA-Z',
           revealRate: 50,
           settleDuration: 220,
         }),
@@ -302,8 +302,8 @@ export default function Hero({ booted }) {
     // Subtle spring nudge on viewer window to show incoming packet
     if (viewerWinRef.current) {
       animate(viewerWinRef.current, {
-        scale: [1, 1.015, 1],
-        duration: 380,
+        scale: [1, 1.012, 1],
+        duration: 360,
         ease: createSpring({ stiffness: 260, damping: 14 }),
       });
     }
@@ -315,7 +315,7 @@ export default function Hero({ booted }) {
       animate(hostWinRef.current, {
         x: 0,
         y: 0,
-        duration: 650,
+        duration: 600,
         ease: createSpring({ stiffness: 170, damping: 16 }),
         onUpdate: updateCable,
       });
@@ -324,7 +324,7 @@ export default function Hero({ booted }) {
       animate(viewerWinRef.current, {
         x: 0,
         y: 0,
-        duration: 650,
+        duration: 600,
         ease: createSpring({ stiffness: 170, damping: 16 }),
         onUpdate: updateCable,
       });
@@ -341,8 +341,8 @@ export default function Hero({ booted }) {
     if (copyTextRef.current) {
       animate(copyTextRef.current, {
         textContent: scrambleText({
-          text: 'COPIED TO CLIPBOARD',
-          chars: 'A-Z0-9_',
+          text: 'Copied to clipboard',
+          chars: 'a-z0-9_',
           revealRate: 70,
           settleDuration: 180,
         }),
@@ -366,23 +366,22 @@ export default function Hero({ booted }) {
   return (
     <section ref={heroRef} id="workbench" className={`hero-section ${!booted ? 'hero-section--preboot' : ''}`}>
       <div className="container">
-        {/* Top editorial + action bar */}
+        {/* Top editorial + spec summary */}
         <div className="hero-top">
           <div className="hero-copy">
-            <div className="hero-status-pill">
-              <span className="pulse-dot" />
-              <span ref={badgeTextRef} className="mono">
-                WEBRTC P2P · AES-256-GCM · ZERO VIEWER INSTALL
+            <div className="eyebrow hero-eyebrow">
+              <span ref={badgeTextRef}>
+                01 · WebRTC P2P · AES-256-GCM · Zero viewer install
               </span>
             </div>
 
             <h1 className="hero-headline">
-              Share your live terminal across any browser. Zero trust required.
+              Share your live terminal across any browser
             </h1>
 
             <p className="hero-description hero-fade">
               Run one command to generate a 6-digit code. Your teammate opens a URL and gets an
-              end-to-end encrypted WebRTC terminal—no SSH keys, no port forwarding, no relay
+              end-to-end encrypted WebRTC shell with no SSH keys, port forwarding, or relay
               visibility.
             </p>
 
@@ -393,7 +392,7 @@ export default function Hero({ booted }) {
                 onClick={() => trackLandingEvent('cta_click', { location: 'hero', destination: '/connect/' })}
               >
                 <span>Open Web Viewer</span>
-                <ArrowUpRight size={15} />
+                <ArrowUpRight size={16} strokeWidth={1.5} />
               </a>
 
               <button type="button" className="cmd-chip" onClick={handleCopyCommand}>
@@ -402,7 +401,7 @@ export default function Hero({ booted }) {
                   npx peer-term
                 </span>
                 <span className="cmd-icon">
-                  {copied ? <Check size={14} className="text-signal" /> : <Copy size={14} />}
+                  {copied ? <Check size={16} strokeWidth={1.5} className="text-signal" /> : <Copy size={16} strokeWidth={1.5} />}
                 </span>
               </button>
             </div>
@@ -410,19 +409,19 @@ export default function Hero({ booted }) {
 
           <div className="hero-specs hero-fade">
             <div className="spec-row">
-              <span className="spec-k">KEY EXCHANGE</span>
+              <span className="spec-k">Key exchange</span>
               <span className="spec-v">ECDH P-256 (Ephemeral)</span>
             </div>
             <div className="spec-row">
-              <span className="spec-k">CIPHER SUITE</span>
+              <span className="spec-k">Cipher suite</span>
               <span className="spec-v">AES-256-GCM · 12B IV</span>
             </div>
             <div className="spec-row">
-              <span className="spec-k">TRANSPORT</span>
+              <span className="spec-k">Transport</span>
               <span className="spec-v">WebRTC DataChannel → WSS :443</span>
             </div>
             <div className="spec-row">
-              <span className="spec-k">HOST RUNTIME</span>
+              <span className="spec-k">Host runtime</span>
               <span className="spec-v">macOS · Linux · Windows (User-space)</span>
             </div>
           </div>
@@ -433,8 +432,8 @@ export default function Hero({ booted }) {
           <div className="workbench-bar">
             <div className="wb-bar-left">
               <span className="wb-tag">
-                <GripHorizontal size={14} />
-                INTERACTIVE WORKBENCH — DRAG EITHER TERMINAL NODE
+                <GripHorizontal size={16} strokeWidth={1.5} />
+                Interactive workbench · Drag either terminal
               </span>
             </div>
 
@@ -459,11 +458,11 @@ export default function Hero({ booted }) {
                   firePacket();
                 }}
               >
-                {readOnly ? <Eye size={13} /> : <Unlock size={13} />}
-                <span>{readOnly ? 'View-Only' : 'Interactive'}</span>
+                {readOnly ? <Eye size={16} strokeWidth={1.5} /> : <Unlock size={16} strokeWidth={1.5} />}
+                <span>{readOnly ? 'View-only' : 'Interactive'}</span>
               </button>
-              <button type="button" className="wb-cmd-btn" onClick={resetNodes} title="Reset node positions">
-                <RotateCcw size={13} />
+              <button type="button" className="wb-cmd-btn" onClick={resetNodes} title="Reset node positions" aria-label="Reset node positions">
+                <RotateCcw size={16} strokeWidth={1.5} />
               </button>
             </div>
           </div>
@@ -472,19 +471,19 @@ export default function Hero({ booted }) {
             {/* Live SVG tunnel wire between the two draggable windows */}
             <svg className="tunnel-svg" aria-hidden="true">
               <path ref={cablePathRef} className="tunnel-path" d="M 320 190 C 420 190, 440 190, 560 190" />
-              <circle ref={packetDotRef} className="tunnel-packet" r="5" cx="0" cy="0" style={{ opacity: 0 }} />
+              <circle ref={packetDotRef} className="tunnel-packet" r="4.5" cx="0" cy="0" style={{ opacity: 0 }} />
             </svg>
 
-            {/* Floating dynamic latency badge pinned to cable midpoint */}
+            {/* Floating dynamic latency readout pinned to cable midpoint */}
             <div
-              className="tunnel-telemetry-pill"
+              className="tunnel-telemetry-pill tabular"
               style={{
                 left: `${cableMid.x}px`,
                 top: `${cableMid.y}px`,
               }}
             >
-              <Wifi size={12} className="text-signal" />
-              <span>{latency} ms</span>
+              <Wifi size={16} strokeWidth={1.5} className="text-signal" />
+              <span>{latency.toFixed(1)} ms</span>
               <span className="pill-sep">·</span>
               <span>{packetCount} pkts</span>
             </div>
@@ -497,11 +496,11 @@ export default function Hero({ booted }) {
             >
               <div className="win-header host-drag-handle">
                 <div className="win-title">
-                  <Terminal size={13} className="text-signal" />
-                  <span>HOST CLI · macOS / zsh</span>
+                  <Terminal size={16} strokeWidth={1.5} />
+                  <span>Host CLI · macOS / zsh</span>
                 </div>
                 <div className="win-meta">
-                  <GripHorizontal size={14} />
+                  <GripHorizontal size={16} strokeWidth={1.5} />
                 </div>
               </div>
               <div className="win-body">
@@ -526,20 +525,20 @@ export default function Hero({ booted }) {
             >
               <div className="win-header viewer-drag-handle">
                 <div className="win-title">
-                  <Lock size={13} className="text-signal" />
-                  <span>VIEWER · Chrome (Zero Install)</span>
+                  <Lock size={16} strokeWidth={1.5} className="text-signal" />
+                  <span>Viewer · Chrome</span>
                 </div>
                 <div className="win-meta">
                   <span ref={viewerCipherRef} className="viewer-cipher">
                     AES-256-GCM
                   </span>
-                  <GripHorizontal size={14} />
+                  <GripHorizontal size={16} strokeWidth={1.5} />
                 </div>
               </div>
               <div className="viewer-subbar">
                 <span>https://peerterm.dhananjaybalekar.in/connect/?code=847291</span>
                 <span className={`mode-pill ${readOnly ? 'mode-pill--ro' : ''}`}>
-                  {readOnly ? 'VIEW ONLY' : 'RW LIVE'}
+                  {readOnly ? 'View only' : 'RW live'}
                 </span>
               </div>
               <div className="win-body">

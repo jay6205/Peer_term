@@ -5,12 +5,12 @@ import { trackLandingEvent } from '../utils/analytics';
 import '../styles/Navbar.css';
 
 const NAV_ITEMS = [
-  { id: 'workbench', label: '01 Workbench' },
-  { id: 'encryption-lab', label: '02 Tunnel Lab' },
-  { id: 'capabilities', label: '03 Modules' },
-  { id: 'pipeline', label: '04 Protocol' },
-  { id: 'comparison', label: '05 Compare' },
-  { id: 'faq', label: '06 FAQ' },
+  { id: 'workbench', label: 'Workbench' },
+  { id: 'encryption-lab', label: 'Tunnel lab' },
+  { id: 'capabilities', label: 'Capabilities' },
+  { id: 'pipeline', label: 'Protocol' },
+  { id: 'comparison', label: 'Compare' },
+  { id: 'faq', label: 'FAQ' },
 ];
 
 export default function Navbar({ booted }) {
@@ -151,14 +151,14 @@ export default function Navbar({ booted }) {
             onClick={() => trackLandingEvent('cta_click', { location: 'navbar', destination: '/connect/' })}
           >
             <span>Launch</span>
-            <ArrowUpRight size={14} />
+            <ArrowUpRight size={16} strokeWidth={1.5} />
           </a>
           <button
             className="nav-mobile-toggle"
             onClick={() => setMenuOpen((o) => !o)}
             aria-label="Toggle navigation"
           >
-            {menuOpen ? <X size={18} /> : <Menu size={18} />}
+            {menuOpen ? <X size={16} strokeWidth={1.5} /> : <Menu size={16} strokeWidth={1.5} />}
           </button>
         </div>
       </div>

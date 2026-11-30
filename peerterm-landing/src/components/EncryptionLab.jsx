@@ -17,32 +17,32 @@ const MODES = [
   {
     id: 'p2p',
     index: 0,
-    label: '01 · LAN / Direct P2P',
-    transport: 'WebRTC DataChannel (ICE Direct)',
+    label: '01 · Direct P2P',
+    transport: 'WebRTC DataChannel (ICE direct)',
     latency: '3.9 ms',
-    relayRole: 'BYPASSED AFTER SIGNALING',
-    port: 'UDP Ephemeral',
+    relayRole: 'Bypassed after signaling',
+    port: 'UDP ephemeral',
     note: 'Direct browser-to-host socket on local or routable networks. Sub-10ms keystroke echo with zero relay hops.',
   },
   {
     id: 'stun',
     index: 1,
-    label: '02 · NAT Traversal',
-    transport: 'WebRTC + STUN Hole Punching',
+    label: '02 · NAT traversal',
+    transport: 'WebRTC + STUN hole punching',
     latency: '17.4 ms',
-    relayRole: 'SIGNALING ONLY (ZERO DATA)',
+    relayRole: 'Signaling only (zero data)',
     port: 'UDP 3478 / STUN',
     note: 'Discovers public reflexive addresses automatically across home routers and cloud VPCs without port forwarding.',
   },
   {
     id: 'wss',
     index: 2,
-    label: '03 · Corporate Firewall',
-    transport: 'E2EE WebSocket Fallback (TLS)',
+    label: '03 · Strict firewall',
+    transport: 'E2EE WebSocket fallback (TLS)',
     latency: '34.2 ms',
-    relayRole: 'BLIND CIPHERTEXT FORWARDER',
+    relayRole: 'Blind ciphertext forwarder',
     port: 'TCP 443 (WSS)',
-    note: 'When symmetric NAT or strict proxies block UDP, PeerTerm fails over cleanly to port 443. The relay still only sees opaque AES-GCM frames.',
+    note: 'When symmetric NAT or strict proxies block UDP, PeerTerm fails over cleanly to port 443. The relay only sees opaque AES-GCM frames.',
   },
 ];
 
@@ -79,9 +79,9 @@ export default function EncryptionLab() {
     const scope = createScope({ root: sectionRef }).add(() => {
       animate('.lab-reveal', {
         opacity: [0, 1],
-        y: [28, 0],
-        delay: stagger(90),
-        duration: 750,
+        y: [24, 0],
+        delay: stagger(80),
+        duration: 700,
         ease: 'outExpo',
         autoplay: onScroll({
           target: sectionRef.current,
@@ -100,13 +100,13 @@ export default function EncryptionLab() {
     if (!track || !knob) return;
 
     const getStops = () => {
-      const usable = Math.max(0, track.clientWidth - knob.offsetWidth - 12);
+      const usable = Math.max(0, track.clientWidth - knob.offsetWidth - 8);
       return [0, usable / 2, usable];
     };
 
     const drag = createDraggable(knob, {
       container: track,
-      containerPadding: [6, 6, 6, 6],
+      containerPadding: [4, 4, 4, 4],
       y: false,
       x: {
         snap: () => getStops(),
@@ -162,12 +162,12 @@ export default function EncryptionLab() {
     const track = trackRef.current;
     const knob = knobRef.current;
     if (!track || !knob) return;
-    const usable = Math.max(0, track.clientWidth - knob.offsetWidth - 12);
+    const usable = Math.max(0, track.clientWidth - knob.offsetWidth - 8);
     const targetX = idx === 0 ? 0 : idx === 1 ? usable / 2 : usable;
 
     animate(knob, {
       x: targetX,
-      duration: 520,
+      duration: 500,
       ease: createSpring({ stiffness: 230, damping: 18 }),
       onComplete: () => {
         draggableRef.current?.setX(targetX, true);
@@ -184,7 +184,7 @@ export default function EncryptionLab() {
 
       animate(drawable, {
         draw: ['0 0', '0 1'],
-        duration: 620,
+        duration: 600,
         ease: 'inOutCubic',
       });
 
@@ -242,12 +242,12 @@ export default function EncryptionLab() {
       <div className="container">
         <div className="section-header lab-reveal">
           <div>
-            <div className="eyebrow">02 // INTERACTIVE TUNNEL LAB</div>
-            <h2 className="section-heading">Drag the network rail. Inspect the wire.</h2>
+            <div className="eyebrow">02 · Tunnel lab</div>
+            <h2 className="section-heading">Drag the network rail, inspect the wire</h2>
           </div>
           <p className="section-lead">
             Simulate how PeerTerm adapts from local WebRTC to strict corporate firewalls—and see
-            why even a compromised relay can never read a single keystroke.
+            why a compromised relay never sees a single keystroke.
           </p>
         </div>
 
@@ -255,8 +255,8 @@ export default function EncryptionLab() {
           {/* LEFT: Draggable Mode Rail + Live SVG Topology */}
           <div className="panel-tech lab-panel lab-reveal">
             <div className="lab-panel-head">
-              <span className="mono lab-panel-title">NETWORK TOPOLOGY SIMULATOR</span>
-              <span className="lab-latency-chip">
+              <span className="mono lab-panel-title">Network topology simulator</span>
+              <span className="lab-latency-chip tabular">
                 RTT <strong ref={latencyValRef}>{activeMode.latency}</strong>
               </span>
             </div>
@@ -281,8 +281,8 @@ export default function EncryptionLab() {
                 <div className="rail-tick" style={{ left: '50%' }} />
                 <div className="rail-tick" style={{ left: '83.3%' }} />
                 <div ref={knobRef} className="draggable-rail-knob">
-                  <GripVertical size={14} />
-                  <span>DRAG MODE</span>
+                  <GripVertical size={16} strokeWidth={1.5} />
+                  <span>Drag mode</span>
                 </div>
               </div>
             </div>
@@ -312,51 +312,51 @@ export default function EncryptionLab() {
 
                 {/* Firewall Wall (visible in mode 2) */}
                 <g className={`topo-firewall ${modeIndex === 2 ? 'is-active' : ''}`}>
-                  <line x1="300" y1="114" x2="300" y2="176" stroke="var(--danger)" strokeWidth="2.5" strokeDasharray="4 4" />
-                  <text x="300" y="198" textAnchor="middle" fill="var(--danger)" fontSize="10" fontFamily="JetBrains Mono">
-                    UDP BLOCKED (FIREWALL)
+                  <line x1="300" y1="114" x2="300" y2="176" stroke="var(--danger)" strokeWidth="2" strokeDasharray="4 4" />
+                  <text x="300" y="198" textAnchor="middle" fill="var(--danger)" fontSize="11" fontFamily="JetBrains Mono">
+                    UDP blocked (firewall)
                   </text>
                 </g>
 
                 {/* Animated Encrypted Packet traveling along motionPath */}
                 <g className="topo-packet">
-                  <rect x="-12" y="-7" width="24" height="14" rx="3" fill="var(--bg)" stroke={modeIndex === 2 ? 'var(--amber)' : 'var(--signal)'} strokeWidth="1.8" />
-                  <text x="0" y="3" textAnchor="middle" fill={modeIndex === 2 ? 'var(--amber)' : 'var(--signal)'} fontSize="7.5" fontFamily="JetBrains Mono" fontWeight="700">
+                  <rect x="-13" y="-8" width="26" height="16" rx="4" fill="var(--bg-deep)" stroke={modeIndex === 2 ? 'var(--amber)' : 'var(--signal)'} strokeWidth="1.5" />
+                  <text x="0" y="3" textAnchor="middle" fill={modeIndex === 2 ? 'var(--amber)' : 'var(--signal-text)'} fontSize="8" fontFamily="JetBrains Mono" fontWeight="500">
                     GCM
                   </text>
                 </g>
               </svg>
 
-              {/* Hardware Node Labels overlaid cleanly */}
+              {/* Hardware Node Labels */}
               <div className="topo-node topo-node--host">
-                <Terminal size={15} className="text-signal" />
-                <span>HOST PTY</span>
+                <Terminal size={16} strokeWidth={1.5} />
+                <span>Host PTY</span>
               </div>
 
               <div className={`topo-node topo-node--relay ${modeIndex === 2 ? 'is-engaged' : ''}`}>
-                <Server size={15} className={modeIndex === 2 ? 'text-amber' : ''} />
-                <span>BLIND RELAY</span>
-                <small>{modeIndex === 2 ? 'WSS :443' : 'STANDBY'}</small>
+                <Server size={16} strokeWidth={1.5} className={modeIndex === 2 ? 'text-amber' : ''} />
+                <span>Blind relay</span>
+                <small>{modeIndex === 2 ? 'WSS :443' : 'Standby'}</small>
               </div>
 
               <div className="topo-node topo-node--viewer">
-                <Radio size={15} className="text-signal" />
-                <span>BROWSER</span>
+                <Radio size={16} strokeWidth={1.5} />
+                <span>Browser</span>
               </div>
             </div>
 
             <div className="topo-summary">
               <div className="topo-meta-grid">
                 <div>
-                  <span className="meta-k">TRANSPORT</span>
+                  <span className="meta-k">Transport</span>
                   <span className="meta-v">{activeMode.transport}</span>
                 </div>
                 <div>
-                  <span className="meta-k">PORT</span>
-                  <span className="meta-v">{activeMode.port}</span>
+                  <span className="meta-k">Port</span>
+                  <span className="meta-v tabular">{activeMode.port}</span>
                 </div>
                 <div>
-                  <span className="meta-k">RELAY VISIBILITY</span>
+                  <span className="meta-k">Relay visibility</span>
                   <span className="meta-v text-signal">{activeMode.relayRole}</span>
                 </div>
               </div>
@@ -367,15 +367,16 @@ export default function EncryptionLab() {
           {/* RIGHT: Interactive Live Wire Ciphertext Inspector */}
           <div className="panel-tech lab-panel lab-reveal">
             <div className="lab-panel-head">
-              <span className="mono lab-panel-title">E2EE WIRE INSPECTOR</span>
+              <span className="mono lab-panel-title">E2EE wire inspector</span>
               <span className="mono wire-badge">
-                <ShieldCheck size={13} /> AES-256-GCM
+                <ShieldCheck size={16} strokeWidth={1.5} className="text-signal" />
+                <span>AES-256-GCM</span>
               </span>
             </div>
 
             <div className="wire-input-block">
               <label htmlFor="wire-payload-input" className="wire-label">
-                TYPE A SECRET OR COMMAND TO TRANSMIT
+                Secret or command to transmit
               </label>
               <div className="wire-input-wrap">
                 <span className="wire-ps1">$</span>
@@ -392,9 +393,9 @@ export default function EncryptionLab() {
 
             <div className="perspective-bar">
               {[
-                { id: 'host', label: 'Host Machine', icon: <Eye size={13} /> },
-                { id: 'relay', label: 'Blind Relay Server', icon: <EyeOff size={13} /> },
-                { id: 'viewer', label: 'Viewer Browser', icon: <Eye size={13} /> },
+                { id: 'host', label: 'Host machine', icon: <Eye size={16} strokeWidth={1.5} /> },
+                { id: 'relay', label: 'Blind relay', icon: <EyeOff size={16} strokeWidth={1.5} /> },
+                { id: 'viewer', label: 'Viewer browser', icon: <Eye size={16} strokeWidth={1.5} /> },
               ].map((p) => (
                 <button
                   key={p.id}
@@ -417,12 +418,12 @@ export default function EncryptionLab() {
               <div className="wire-screen-bar">
                 <span>
                   {perspective === 'relay'
-                    ? 'PACKET CAPTURE @ RELAY NODE (OPAQUE CIPHERTEXT)'
+                    ? 'Packet capture at relay (opaque ciphertext)'
                     : perspective === 'host'
-                      ? 'LOCAL PTY BUFFER (BEFORE ENCRYPTION)'
-                      : 'BROWSER WEB CRYPTO API (AFTER DECRYPTION)'}
+                      ? 'Local PTY buffer (before encryption)'
+                      : 'Browser Web Crypto API (after decryption)'}
                 </span>
-                <span className="wire-iv">IV: 9f4a21c8e0b3</span>
+                <span className="wire-iv tabular">IV: 9f4a21c8e0b3</span>
               </div>
               <div ref={wireReadoutRef} className="wire-readout">
                 0x 9F 4A C2 08 7E 1B
@@ -435,8 +436,8 @@ export default function EncryptionLab() {
                 <p>Ephemeral public keys are exchanged via Web Crypto API; shared secret is derived locally on both ends.</p>
               </div>
               <div className="crypto-step">
-                <span className="crypto-tag">2. UNIQUE 12B IV</span>
-                <p>Every keystroke and stdout chunk gets a fresh cryptographic nonce + 128-bit GCM auth tag against tampering.</p>
+                <span className="crypto-tag">2. Unique 12-byte IV</span>
+                <p>Every keystroke and stdout chunk gets a fresh cryptographic nonce and 128-bit GCM auth tag against tampering.</p>
               </div>
             </div>
           </div>

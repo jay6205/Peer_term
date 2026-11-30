@@ -33,9 +33,9 @@ export default function CTA() {
     const scope = createScope({ root: sectionRef }).add(() => {
       animate('.cta-reveal', {
         opacity: [0, 1],
-        y: [28, 0],
-        delay: stagger(80),
-        duration: 750,
+        y: [24, 0],
+        delay: stagger(75),
+        duration: 700,
         ease: 'outExpo',
         autoplay: onScroll({
           target: sectionRef.current,
@@ -88,12 +88,12 @@ export default function CTA() {
     const dots = grid.querySelectorAll('.mesh-dot');
     animate(dots, {
       scale: [
-        { to: 1.75, duration: 180, ease: 'outQuad' },
-        { to: 1, duration: 540, ease: createSpring({ stiffness: 200, damping: 14 }) },
+        { to: 1.7, duration: 180, ease: 'outQuad' },
+        { to: 1, duration: 520, ease: createSpring({ stiffness: 200, damping: 14 }) },
       ],
       backgroundColor: [
         { to: '#34d399', duration: 160 },
-        { to: '#27303d', duration: 600 },
+        { to: '#212633', duration: 600 },
       ],
       delay: stagger(42, { grid: [COLS, ROWS], from: originIndex }),
     });
@@ -108,8 +108,8 @@ export default function CTA() {
     if (copyValRef.current) {
       animate(copyValRef.current, {
         textContent: scrambleText({
-          text: 'COPIED: npx peer-term',
-          chars: '0-9A-Za-z-_ ',
+          text: 'Copied: npx peer-term',
+          chars: '0-9A-Za-z-_ :',
           revealRate: 65,
           settleDuration: 200,
         }),
@@ -136,11 +136,11 @@ export default function CTA() {
       <div className="container">
         <div className="cta-box panel-tech cta-reveal">
           <div className="cta-copy">
-            <div className="eyebrow">READY TO CONNECT</div>
-            <h2 className="section-heading">Start a session in one command.</h2>
+            <div className="eyebrow">Get started</div>
+            <h2 className="section-heading">Start a session in one command</h2>
             <p className="section-lead">
-              Open source, zero signups, end-to-end encrypted. Click any node in the P2P mesh on
-              the right to send a live stagger pulse.
+              Open source, zero signups, end-to-end encrypted. Click any node in the mesh to trace
+              a signal across peers.
             </p>
 
             <div className="cta-buttons">
@@ -151,7 +151,7 @@ export default function CTA() {
                 onClick={() => trackLandingEvent('cta_click', { location: 'bottom_cta', destination: '/connect/' })}
               >
                 <span>Open PeerTerm Viewer</span>
-                <ArrowUpRight size={15} />
+                <ArrowUpRight size={16} strokeWidth={1.5} />
               </a>
 
               <button type="button" className="cmd-chip" onClick={handleCopy}>
@@ -160,7 +160,7 @@ export default function CTA() {
                   npx peer-term
                 </span>
                 <span className="cmd-icon">
-                  {copied ? <Check size={14} className="text-signal" /> : <Copy size={14} />}
+                  {copied ? <Check size={16} strokeWidth={1.5} className="text-signal" /> : <Copy size={16} strokeWidth={1.5} />}
                 </span>
               </button>
             </div>
@@ -168,8 +168,8 @@ export default function CTA() {
 
           <div className="mesh-panel">
             <div className="mesh-header mono">
-              <span>INTERACTIVE P2P NODE MESH — CLICK ANY NODE</span>
-              <span className="text-signal">PULSES: {String(ripples).padStart(2, '0')}</span>
+              <span>P2P node mesh · Click any node</span>
+              <span className="text-signal tabular">Pulses: {String(ripples).padStart(2, '0')}</span>
             </div>
             <div ref={gridRef} className="mesh-grid">
               {Array.from({ length: TOTAL_DOTS }).map((_, i) => (

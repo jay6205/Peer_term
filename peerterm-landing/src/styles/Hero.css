@@ -1,5 +1,5 @@
 .hero-section {
-  padding: 112px 0 76px;
+  padding: 112px 0 80px;
 }
 
 .hero-section--preboot .hero-headline,
@@ -12,51 +12,27 @@
 .hero-top {
   display: grid;
   grid-template-columns: 1.35fr 0.85fr;
-  gap: 44px;
+  gap: 48px;
   align-items: end;
   margin-bottom: 40px;
 }
 
-.hero-status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  color: var(--signal-bright);
-  padding: 6px 12px;
-  border: 1px solid var(--signal-line);
-  background: var(--signal-dim);
-  border-radius: var(--radius-sm);
-  margin-bottom: 22px;
-}
-
-.pulse-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--signal);
-  box-shadow: 0 0 10px var(--signal);
-  animation: pulseGlow 1.8s ease-in-out infinite;
-}
-
-@keyframes pulseGlow {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.8); }
+.hero-eyebrow {
+  margin-bottom: 16px;
 }
 
 .hero-headline {
-  font-size: clamp(2.3rem, 4.7vw, 3.85rem);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.04;
+  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
   color: var(--ink);
   margin-bottom: 20px;
 }
 
 .hero-description {
-  max-width: 580px;
-  font-size: 1.02rem;
+  max-width: 36rem;
+  font-size: 1.0625rem;
   color: var(--ink-muted);
   line-height: 1.65;
   margin-bottom: 28px;
@@ -72,30 +48,35 @@
 .cmd-chip {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 16px;
-  background: var(--bg-panel);
+  gap: 12px;
+  height: 44px;
+  padding: 0 16px;
+  background: var(--bg-raised);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 0.84rem;
+  font-size: 0.875rem;
   cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease;
+  transition: border-color var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
 }
 
 .cmd-chip:hover {
-  border-color: var(--signal-line);
-  background: var(--bg-panel-hover);
+  border-color: var(--line-bright);
+  background: var(--bg-raised-hover);
+}
+
+.cmd-chip:active {
+  transform: scale(0.98);
 }
 
 .cmd-prompt {
-  color: var(--signal);
-  font-weight: 700;
+  color: var(--signal-text);
+  font-weight: 500;
 }
 
 .cmd-val {
-  min-width: 145px;
+  min-width: 148px;
   text-align: left;
 }
 
@@ -107,7 +88,7 @@
 /* Spec sheet on the right */
 .hero-specs {
   border: 1px solid var(--line);
-  background: var(--bg-elevated);
+  background: var(--bg-panel);
   border-radius: var(--radius-md);
   overflow: hidden;
 }
@@ -120,7 +101,8 @@
   padding: 12px 16px;
   border-bottom: 1px solid var(--line);
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .spec-row:last-child {
@@ -129,7 +111,6 @@
 
 .spec-k {
   color: var(--ink-dim);
-  letter-spacing: 0.08em;
 }
 
 .spec-v {
@@ -140,8 +121,8 @@
 /* ─── Draggable Spatial Workbench ───────────────────────────────────── */
 .workbench-shell {
   overflow: hidden;
-  background: var(--bg-elevated);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+  background: var(--bg-panel);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
 }
 
 .workbench-bar {
@@ -150,8 +131,8 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
-  padding: 10px 16px;
-  background: var(--bg-panel);
+  padding: 12px 16px;
+  background: var(--bg-raised);
   border-bottom: 1px solid var(--line);
 }
 
@@ -160,9 +141,8 @@
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.09em;
+  font-size: 0.75rem;
+  font-weight: 400;
   color: var(--ink-muted);
 }
 
@@ -170,45 +150,46 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .wb-cmd-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
-  background: var(--bg-inset);
+  gap: 8px;
+  height: 28px;
+  padding: 0 12px;
+  background: var(--bg-deep);
   border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-xs);
   color: var(--ink-muted);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   cursor: pointer;
-  transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+  transition: color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out);
 }
 
 .wb-cmd-btn:hover {
-  color: var(--signal-bright);
-  border-color: var(--signal-line);
-  background: var(--signal-dim);
+  color: var(--ink);
+  border-color: var(--line-bright);
+  background: var(--bg-panel);
 }
 
 .wb-cmd-btn--amber {
   color: var(--amber);
-  border-color: rgba(245, 158, 11, 0.5);
+  border-color: var(--amber-line);
   background: var(--amber-dim);
 }
 
 .workbench-stage {
   position: relative;
-  height: 430px;
+  height: 432px;
   width: 100%;
   overflow: hidden;
-  background-color: var(--bg-inset);
+  background-color: var(--bg-deep);
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    linear-gradient(rgba(238, 240, 245, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(238, 240, 245, 0.025) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
@@ -236,8 +217,7 @@
 }
 
 .tunnel-packet {
-  fill: var(--signal-bright);
-  filter: drop-shadow(0 0 8px var(--signal));
+  fill: var(--signal-text);
 }
 
 .tunnel-telemetry-pill {
@@ -247,16 +227,16 @@
   pointer-events: none;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  background: rgba(8, 9, 11, 0.94);
-  border: 1px solid var(--signal-line);
-  border-radius: var(--radius-sm);
+  gap: 8px;
+  padding: 4px 12px;
+  background: var(--bg-deep);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xs);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--ink);
   white-space: nowrap;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7), 0 0 10px rgba(52, 211, 153, 0.25);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
 }
 
 .pill-sep {
@@ -265,49 +245,49 @@
 
 .draggable-win {
   position: absolute;
-  width: min(465px, 46%);
-  background: #0d1015;
+  width: min(464px, 46%);
+  background: var(--bg-panel);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
   overflow: hidden;
   user-select: none;
   touch-action: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color var(--t-fast) var(--ease-out);
 }
 
 .draggable-win.is-grabbed {
-  border-color: var(--signal);
-  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.72), 0 0 0 1px var(--signal-line);
+  border-color: var(--signal-line);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.65);
 }
 
 .win-host {
-  top: 34px;
-  left: 28px;
-  width: min(405px, 41%);
+  top: 32px;
+  left: 24px;
+  width: min(408px, 41%);
 }
 
 .win-host .win-body {
   min-height: 180px;
   max-height: 220px;
-  padding: 10px 12px;
+  padding: 12px;
 }
 
 .win-viewer {
-  bottom: 28px;
-  right: 28px;
+  bottom: 24px;
+  right: 24px;
 }
 
 .win-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 9px 12px;
-  background: #141820;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--bg-raised);
   border-bottom: 1px solid var(--line);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--ink);
 }
 
@@ -315,24 +295,20 @@
 .win-meta {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
+}
+
+.win-title {
+  color: var(--ink);
 }
 
 .win-meta {
   color: var(--ink-dim);
 }
 
-.win-drag-hint {
-  font-size: 0.62rem;
-  letter-spacing: 0.1em;
-  padding: 2px 5px;
-  border: 1px solid var(--line-strong);
-  border-radius: 3px;
-}
-
 .viewer-cipher {
-  color: var(--signal);
-  font-size: 0.66rem;
+  color: var(--signal-text);
+  font-size: 0.75rem;
 }
 
 .viewer-subbar {
@@ -340,38 +316,39 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 6px 12px;
-  background: #0b0d11;
+  padding: 8px 12px;
+  background: var(--bg-deep);
   border-bottom: 1px solid var(--line);
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   color: var(--ink-dim);
 }
 
 .mode-pill {
-  padding: 2px 6px;
-  border-radius: 3px;
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
   background: var(--signal-dim);
-  color: var(--signal-bright);
+  color: var(--signal-text);
   border: 1px solid var(--signal-line);
-  font-weight: 600;
+  font-weight: 500;
   flex-shrink: 0;
 }
 
 .mode-pill--ro {
   background: var(--amber-dim);
   color: var(--amber);
-  border-color: rgba(245, 158, 11, 0.5);
+  border-color: var(--amber-line);
 }
 
 .win-body {
-  padding: 12px 14px;
+  padding: 12px 16px;
   min-height: 220px;
-  max-height: 255px;
+  max-height: 256px;
   overflow-y: auto;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
-  line-height: 1.62;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  background: var(--bg-deep);
 }
 
 .term-row {
@@ -381,22 +358,23 @@
 
 .term-row--cmd {
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .term-row--ok {
-  color: var(--signal);
+  color: var(--signal-text);
 }
 
 .term-row--code {
   display: inline-block;
   margin: 4px 0;
-  padding: 3px 10px;
+  padding: 4px 12px;
   background: var(--signal-dim);
   border: 1px solid var(--signal-line);
-  color: var(--signal-bright);
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  border-radius: var(--radius-xs);
+  color: var(--signal-text);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
 .term-row--out {
@@ -405,12 +383,12 @@
 
 .term-row--dim {
   color: var(--ink-dim);
-  margin-top: 6px;
-  font-size: 0.68rem;
+  margin-top: 8px;
+  font-size: 0.75rem;
 }
 
 .term-ps1 {
-  color: var(--signal);
+  color: var(--signal-text);
 }
 
 .term-cursor {
@@ -435,22 +413,22 @@
   }
 
   .workbench-stage {
-    height: 540px;
+    height: 544px;
   }
 
   .draggable-win {
-    width: calc(100% - 36px);
+    width: calc(100% - 32px);
     max-width: 440px;
   }
 
   .win-host {
-    top: 18px;
-    left: 18px;
-    max-width: 390px;
+    top: 16px;
+    left: 16px;
+    max-width: 392px;
   }
 
   .win-viewer {
-    bottom: 18px;
-    right: 18px;
+    bottom: 16px;
+    right: 16px;
   }
 }

@@ -16,11 +16,11 @@ const STAGES = [
   {
     step: '01',
     id: 'spawn',
-    title: 'Spawn Local PTY',
-    tag: 'HOST CLI · USER SPACE',
+    title: 'Spawn local PTY',
+    tag: 'Host CLI · User space',
     icon: Terminal,
     summary: 'Run npx peer-term in your shell. A local pseudo-terminal starts with your existing permissions and prints a 6-digit session code.',
-    frameHeader: 'STAGE 01 // SESSION REGISTRATION',
+    frameHeader: 'Stage 01 · Session registration',
     frameLines: [
       '$ npx peer-term',
       '→ Spawning /bin/zsh PTY (cols: 120, rows: 34)',
@@ -31,11 +31,11 @@ const STAGES = [
   {
     step: '02',
     id: 'handshake',
-    title: 'Zero-Trust ECDH Handshake',
-    tag: 'WEB CRYPTO API · P-256',
+    title: 'Zero-trust ECDH handshake',
+    tag: 'Web Crypto API · P-256',
     icon: KeyRound,
     summary: 'Your teammate enters the 6-digit code in any browser. Both ends exchange public keys and derive an identical AES-256-GCM key locally.',
-    frameHeader: 'STAGE 02 // KEY AGREEMENT',
+    frameHeader: 'Stage 02 · Key agreement',
     frameLines: [
       '← Peer pubkey: 04:8a:f1:93:0c:e2:44:7b...9e',
       '→ Host pubkey: 04:2d:c9:71:aa:18:5f:03...1a',
@@ -46,16 +46,16 @@ const STAGES = [
   {
     step: '03',
     id: 'stream',
-    title: 'Encrypted Bi-Directional Stream',
-    tag: 'WEBRTC DATACHANNEL / WSS :443',
+    title: 'Encrypted bi-directional stream',
+    tag: 'WebRTC DataChannel / WSS :443',
     icon: Radio,
-    summary: 'Terminal stdout, keystrokes, resize events, and 100MB file transfers stream as authenticated AES-GCM frames. Toggle read-only anytime.',
-    frameHeader: 'STAGE 03 // LIVE MULTIPLEXED CHANNEL',
+    summary: 'Terminal stdout, keystrokes, resize events, and 100 MB file transfers stream as authenticated AES-GCM frames. Toggle read-only anytime.',
+    frameHeader: 'Stage 03 · Live multiplexed channel',
     frameLines: [
-      '⇄ Frame #0041 [STDOUT]  1.4 KB · IV 7e2a... · 3.8ms RTT',
+      '⇄ Frame #0041 [STDOUT]  1.4 KB · IV 7e2a... · 3.8 ms RTT',
       '⇄ Frame #0042 [STDIN]   16 B   · IV 91c4... · verified',
       '⇄ Frame #0043 [RESIZE]  142x40 · synced to host PTY',
-      '✓ Host toggled [r 847291] → Viewer set to READ-ONLY',
+      '✓ Host toggled [r 847291] → Viewer set to read-only',
     ],
   },
 ];
@@ -88,9 +88,9 @@ export default function HowItWorks() {
 
       animate('.pipe-reveal', {
         opacity: [0, 1],
-        y: [26, 0],
-        delay: stagger(95),
-        duration: 720,
+        y: [24, 0],
+        delay: stagger(80),
+        duration: 680,
         ease: 'outExpo',
         autoplay: onScroll({
           target: sectionRef.current,
@@ -108,7 +108,7 @@ export default function HowItWorks() {
       animate(frameTitleRef.current, {
         textContent: scrambleText({
           text: stage.frameHeader,
-          chars: '0-9A-Z/_ ',
+          chars: '0-9a-zA-Z· ',
           revealRate: 65,
           settleDuration: 200,
         }),
@@ -117,9 +117,9 @@ export default function HowItWorks() {
     if (frameCardRef.current) {
       animate(frameCardRef.current.querySelectorAll('.frame-line'), {
         opacity: [0, 1],
-        x: [-14, 0],
-        delay: stagger(65),
-        duration: 420,
+        x: [-12, 0],
+        delay: stagger(55),
+        duration: 400,
         ease: createSpring({ stiffness: 220, damping: 20 }),
       });
     }
@@ -130,8 +130,8 @@ export default function HowItWorks() {
       <div className="container">
         <div className="section-header pipe-reveal">
           <div>
-            <div className="eyebrow">04 // PROTOCOL PIPELINE · SCROLL-SYNCED</div>
-            <h2 className="section-heading">Three steps. Under ten seconds.</h2>
+            <div className="eyebrow">04 · Protocol</div>
+            <h2 className="section-heading">Three steps, under ten seconds</h2>
           </div>
           <p className="section-lead">
             Scroll to trace the handshake conduit or click any stage to inspect the live protocol
@@ -150,7 +150,7 @@ export default function HowItWorks() {
               x2="1000"
               y2="12"
               stroke="var(--signal)"
-              strokeWidth="2.5"
+              strokeWidth="2"
             />
           </svg>
         </div>
@@ -170,9 +170,9 @@ export default function HowItWorks() {
                 }}
               >
                 <div className="stage-top">
-                  <span className="stage-num">{s.step}</span>
+                  <span className="stage-num tabular">{s.step}</span>
                   <span className="stage-tag">{s.tag}</span>
-                  <Icon size={16} className={isActive ? 'text-signal' : 'stage-icon'} />
+                  <Icon size={16} strokeWidth={1.5} className={isActive ? 'text-signal' : 'stage-icon'} />
                 </div>
                 <h3>{s.title}</h3>
                 <p>{s.summary}</p>
@@ -187,12 +187,12 @@ export default function HowItWorks() {
             <span ref={frameTitleRef} className="mono text-signal">
               {stage.frameHeader}
             </span>
-            <span className="mono frame-hint">CLICK ANY STAGE ABOVE TO INSPECT</span>
+            <span className="mono frame-hint">Click a stage above to inspect</span>
           </div>
           <div className="protocol-frame-body">
             {stage.frameLines.map((line, i) => (
               <div key={`${stage.id}-${i}`} className="frame-line">
-                <span className="frame-idx">{String(i + 1).padStart(2, '0')}</span>
+                <span className="frame-idx tabular">{String(i + 1).padStart(2, '0')}</span>
                 <span>{line}</span>
               </div>
             ))}

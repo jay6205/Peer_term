@@ -17,7 +17,7 @@
   z-index: 999999;
   opacity: 0;
   user-select: none;
-  transition: opacity 0.22s ease-out;
+  transition: opacity 200ms var(--ease-out);
 }
 
 .custom-cursor.is-visible {
@@ -36,41 +36,39 @@
 
 /* Sharp inner dot: handles ONLY scale & color (animated via Anime.js) */
 .cursor-dot {
-  width: 5px;
-  height: 5px;
-  margin-left: -2.5px;
-  margin-top: -2.5px;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  margin-top: -3px;
   border-radius: 50%;
-  background: var(--signal, #34d399);
-  box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
+  background: var(--signal);
   pointer-events: none;
   will-change: transform;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color var(--t-fast) var(--ease-out);
 }
 
 /* Smooth trailing ring: handles ONLY scale, border & background (animated via Anime.js) */
 .cursor-ring {
-  width: 26px;
-  height: 26px;
-  margin-left: -13px;
-  margin-top: -13px;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
   border-radius: 50%;
-  border: 1px solid rgba(52, 211, 153, 0.35);
+  border: 1px solid var(--signal-line);
   background: transparent;
   pointer-events: none;
   will-change: transform;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  transition: border-color var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out);
 }
 
 /* Drag accent variant */
 .custom-cursor.cursor--drag .cursor-dot {
-  background: #fbbf24;
-  box-shadow: 0 0 8px rgba(245, 158, 11, 0.85);
+  background: var(--amber);
 }
 
 .custom-cursor.cursor--drag .cursor-ring {
-  border-color: rgba(245, 158, 11, 0.6);
-  background: rgba(245, 158, 11, 0.06);
+  border-color: var(--amber-line);
+  background: var(--amber-dim);
 }
 
 /* Hide on touch devices */

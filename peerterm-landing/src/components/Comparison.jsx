@@ -10,24 +10,24 @@ const COMP_ROWS = [
   { id: 'e2ee', cat: 'security', feature: 'True client-side E2EE (blind relay)', peerterm: true, tmate: false, ssh: true, liveshare: false },
   { id: 'p2p', cat: 'speed', feature: 'Direct P2P WebRTC (sub-10ms LAN)', peerterm: true, tmate: false, ssh: false, liveshare: false },
   { id: 'firewall', cat: 'speed', feature: 'Corporate firewall WSS :443 fallback', peerterm: true, tmate: 'SSH :22', ssh: 'Port fwd', liveshare: true },
-  { id: 'uploads', cat: 'setup', feature: 'Encrypted drag-and-drop uploads (100MB)', peerterm: true, tmate: false, ssh: 'Via SCP', liveshare: false },
+  { id: 'uploads', cat: 'setup', feature: 'Encrypted drag-and-drop uploads (100 MB)', peerterm: true, tmate: false, ssh: 'Via SCP', liveshare: false },
   { id: 'readonly', cat: 'security', feature: 'Live read-only permission toggle', peerterm: true, tmate: '2nd URL', ssh: false, liveshare: true },
   { id: 'nosudo', cat: 'security', feature: 'Runs strictly in user space (no sudo)', peerterm: true, tmate: true, ssh: true, liveshare: true },
   { id: 'cross', cat: 'setup', feature: 'Cross-platform host (macOS / Linux / Win)', peerterm: true, tmate: 'Unix only', ssh: true, liveshare: true },
 ];
 
 const FILTERS = [
-  { id: 'all', label: 'ALL METRICS' },
-  { id: 'security', label: 'SECURITY' },
-  { id: 'speed', label: 'NETWORK & SPEED' },
-  { id: 'setup', label: 'ZERO-SETUP UX' },
+  { id: 'all', label: 'All metrics' },
+  { id: 'security', label: 'Security' },
+  { id: 'speed', label: 'Network & speed' },
+  { id: 'setup', label: 'Zero-setup UX' },
 ];
 
 function StatusCell({ val, highlight }) {
   if (val === true) {
     return (
       <span className={`cmp-badge cmp-badge--yes ${highlight ? 'is-primary' : ''}`}>
-        <Check size={14} />
+        <Check size={16} strokeWidth={1.5} />
         <span>Yes</span>
       </span>
     );
@@ -35,14 +35,14 @@ function StatusCell({ val, highlight }) {
   if (val === false) {
     return (
       <span className="cmp-badge cmp-badge--no">
-        <X size={13} />
+        <X size={16} strokeWidth={1.5} />
         <span>No</span>
       </span>
     );
   }
   return (
     <span className="cmp-badge cmp-badge--partial">
-      <Minus size={12} />
+      <Minus size={16} strokeWidth={1.5} />
       <span>{val}</span>
     </span>
   );
@@ -60,9 +60,9 @@ export default function Comparison() {
     const scope = createScope({ root: sectionRef }).add(() => {
       animate('.cmp-reveal', {
         opacity: [0, 1],
-        y: [24, 0],
-        delay: stagger(70),
-        duration: 700,
+        y: [20, 0],
+        delay: stagger(65),
+        duration: 680,
         ease: 'outExpo',
         autoplay: onScroll({
           target: sectionRef.current,
@@ -75,8 +75,8 @@ export default function Comparison() {
       layoutRef.current = createLayout(listRef.current, {
         duration: 460,
         ease: 'outExpo',
-        enterFrom: { opacity: 0, transform: 'translateY(14px)' },
-        leaveTo: { opacity: 0, transform: 'translateY(-10px)' },
+        enterFrom: { opacity: 0, transform: 'translateY(12px)' },
+        leaveTo: { opacity: 0, transform: 'translateY(-8px)' },
       });
     }
 
@@ -104,8 +104,8 @@ export default function Comparison() {
       <div className="container">
         <div className="section-header cmp-reveal">
           <div>
-            <div className="eyebrow">05 // FEATURE COMPARISON · AUTOLAYOUT</div>
-            <h2 className="section-heading">Side-by-side feature breakdown.</h2>
+            <div className="eyebrow">05 · Comparison</div>
+            <h2 className="section-heading">Side-by-side comparison</h2>
           </div>
 
           <div className="deck-filters" role="tablist" aria-label="Filter comparison metrics">
@@ -126,11 +126,11 @@ export default function Comparison() {
 
         <div className="cmp-matrix panel-tech cmp-reveal">
           <div className="cmp-head">
-            <div className="cmp-col-feature">CAPABILITY</div>
-            <div className="cmp-col cmp-col--pt">PEERTERM</div>
-            <div className="cmp-col">TMATE</div>
-            <div className="cmp-col">SSH SHARE</div>
-            <div className="cmp-col">LIVE SHARE</div>
+            <div className="cmp-col-feature">Capability</div>
+            <div className="cmp-col cmp-col--pt">PeerTerm</div>
+            <div className="cmp-col">tmate</div>
+            <div className="cmp-col">SSH share</div>
+            <div className="cmp-col">Live share</div>
           </div>
 
           <div ref={listRef} className="cmp-body">

@@ -1,7 +1,7 @@
 .footer {
   border-top: 1px solid var(--line);
-  background: #060709;
-  padding: 28px 0;
+  background: var(--bg-deep);
+  padding: 32px 0;
 }
 
 .footer-inner {
@@ -16,35 +16,41 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 16px;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
 }
 
 .footer-mark {
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 500;
 }
 
 .footer-meta {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
-  letter-spacing: 0.06em;
 }
 
 .footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 18px;
+  gap: 20px;
 }
 
 .footer-links a {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
   color: var(--ink-muted);
   text-decoration: none;
-  transition: color 0.18s ease;
+  transition: color var(--t-fast) var(--ease-out);
 }
 
 .footer-links a:hover {
-  color: var(--signal-bright);
+  color: var(--ink);
 }

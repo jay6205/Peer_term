@@ -2,38 +2,37 @@
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   gap: 32px;
-  padding: 36px;
-  background: var(--bg-elevated);
+  padding: 32px;
+  background: var(--bg-panel);
   align-items: center;
 }
 
 .cta-copy .section-heading {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .cta-buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 26px;
+  margin-top: 24px;
 }
 
 .mesh-panel {
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
-  background: var(--bg-inset);
+  background: var(--bg-deep);
   overflow: hidden;
 }
 
 .mesh-header {
   display: flex;
   justify-content: space-between;
-  gap: 10px;
-  padding: 10px 14px;
-  background: var(--bg-panel);
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--bg-raised);
   border-bottom: 1px solid var(--line);
-  font-size: 0.66rem;
-  letter-spacing: 0.08em;
+  font-size: 0.75rem;
   color: var(--ink-dim);
 }
 
@@ -41,7 +40,7 @@
   display: grid;
   grid-template-columns: repeat(14, 1fr);
   gap: 4px;
-  padding: 18px 14px;
+  padding: 16px;
 }
 
 .mesh-dot-btn {
@@ -51,22 +50,22 @@
   aspect-ratio: 1;
   background: transparent;
   border: none;
+  border-radius: var(--radius-xs);
   cursor: pointer;
   padding: 0;
 }
 
 .mesh-dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 2px;
-  background: #27303d;
-  transition: box-shadow 0.2s ease;
+  background: var(--bg-raised-hover);
+  transition: background-color var(--t-fast) var(--ease-out);
   will-change: transform, background-color;
 }
 
 .mesh-dot-btn:hover .mesh-dot {
   background: var(--signal);
-  box-shadow: 0 0 10px var(--signal);
 }
 
 @media (max-width: 940px) {

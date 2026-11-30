@@ -8,39 +8,52 @@
 }
 
 :root {
-  /* Carbon / Matte Hardware Palette */
-  --bg: #08090b;
-  --bg-elevated: #0e1014;
-  --bg-panel: #13161c;
-  --bg-panel-hover: #191d25;
-  --bg-inset: #090b0e;
+  /* Ink Neutral Ramp — Carbon & Night Instrument Surfaces */
+  --bg-deep: #07080d;
+  --bg: #0b0d14;
+  --bg-elevated: #0e1119;
+  --bg-panel: #11141c;
+  --bg-raised: #1a1e28;
+  --bg-raised-hover: #212633;
 
-  --line: #21262e;
-  --line-strong: #323946;
-  --line-bright: #454f60;
+  /* Hairlines derived from primary ink at low opacity */
+  --line: rgba(238, 240, 245, 0.08);
+  --line-strong: rgba(238, 240, 245, 0.14);
+  --line-bright: rgba(238, 240, 245, 0.24);
 
-  --ink: #f1f3f5;
-  --ink-muted: #98a2b3;
-  --ink-dim: #667085;
+  /* Three Text Roles */
+  --ink: #eef0f5;
+  --ink-muted: #a3a9b8;
+  --ink-dim: #8890a4;
 
-  /* Signal Accents — Precision Terminal Phosphor + Telemetry Amber */
+  /* Single Brand Accent (Phosphor Emerald) + Semantic Status */
   --signal: #34d399;
-  --signal-bright: #6ee7b7;
-  --signal-dim: rgba(52, 211, 153, 0.14);
-  --signal-line: rgba(52, 211, 153, 0.45);
+  --signal-hover: #52dca8;
+  --signal-text: #6ee7b7;
+  --signal-dim: rgba(52, 211, 153, 0.12);
+  --signal-line: rgba(52, 211, 153, 0.36);
 
   --amber: #f59e0b;
-  --amber-dim: rgba(245, 158, 11, 0.14);
-  --danger: #f43f5e;
-  --danger-dim: rgba(244, 63, 94, 0.14);
+  --amber-dim: rgba(245, 158, 11, 0.12);
+  --amber-line: rgba(245, 158, 11, 0.38);
+  --danger: #e5484d;
+  --danger-dim: rgba(229, 72, 77, 0.12);
 
   --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   --max-w: 1240px;
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+
+  /* Nested Radius Scale */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 150ms;
+  --t-med: 200ms;
 }
 
 html {
@@ -66,8 +79,7 @@ body {
   color: var(--ink);
   line-height: 1.55;
   overflow-x: hidden;
-  /* Subtle millimeter graph paper feel — restrained, technical */
-  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(238, 240, 245, 0.04) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
@@ -76,7 +88,16 @@ body {
   min-height: 100vh;
 }
 
-/* ─── Typography & Eyebrows ─────────────────────────────────────────── */
+/* Accessible keyboard focus ring */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+/* ─── Section Rhythm & Typography ───────────────────────────────────── */
 .section-frame {
   position: relative;
   border-top: 1px solid var(--line);
@@ -84,13 +105,13 @@ body {
 }
 
 .section-frame--alt {
-  background: linear-gradient(180deg, rgba(14, 16, 20, 0.85) 0%, rgba(8, 9, 11, 0.85) 100%);
+  background: var(--bg-elevated);
 }
 
 .container {
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 0 28px;
+  padding: 0 32px;
 }
 
 .section-header {
@@ -106,65 +127,69 @@ body {
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--signal);
-  margin-bottom: 14px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--ink-dim);
+  margin-bottom: 12px;
 }
 
 .eyebrow::before {
   content: '';
   display: inline-block;
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
   background: var(--signal);
-  box-shadow: 0 0 10px var(--signal);
 }
 
 .section-heading {
-  font-size: clamp(1.9rem, 3.8vw, 3rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
   color: var(--ink);
 }
 
 .section-lead {
   max-width: 480px;
   color: var(--ink-muted);
-  font-size: 0.98rem;
-  line-height: 1.65;
+  font-size: 0.96rem;
+  line-height: 1.6;
 }
 
-/* ─── Technical Buttons ─────────────────────────────────────────────── */
+/* ─── Controls & Surfaces ───────────────────────────────────────────── */
 .btn-signal {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 13px 24px;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
   background: var(--signal);
   color: #06110c;
   font-family: var(--font-mono);
-  font-size: 0.84rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-size: 0.875rem;
+  font-weight: 500;
   text-decoration: none;
   border: 1px solid var(--signal);
   border-radius: var(--radius-sm);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
   cursor: pointer;
-  transition: background 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
   will-change: transform;
 }
 
 .btn-signal:hover {
-  background: var(--signal-bright);
-  box-shadow: 0 0 28px rgba(52, 211, 153, 0.28);
+  background: var(--signal-hover);
+  border-color: var(--signal-hover);
+}
+
+.btn-signal:active {
+  transform: scale(0.98);
 }
 
 .btn-ghost {
@@ -172,39 +197,46 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 12px 20px;
-  background: var(--bg-panel);
+  height: 40px;
+  padding: 0 16px;
+  background: var(--bg-raised);
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   text-decoration: none;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+  transition: border-color var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
 }
 
 .btn-ghost:hover {
-  border-color: var(--signal-line);
-  background: var(--bg-panel-hover);
-  color: var(--signal-bright);
+  border-color: var(--line-bright);
+  background: var(--bg-raised-hover);
 }
 
-/* Corner crosshair markers for technical panels */
+.btn-ghost:active {
+  transform: scale(0.98);
+}
+
 .panel-tech {
   position: relative;
   background: var(--bg-panel);
   border: 1px solid var(--line);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
 }
 
 .mono {
   font-family: var(--font-mono);
 }
 
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
 .text-signal {
-  color: var(--signal);
+  color: var(--signal-text);
 }
 
 .text-amber {
@@ -218,16 +250,16 @@ body {
 /* Scrollbar & Selection */
 ::selection {
   background: var(--signal-dim);
-  color: var(--signal-bright);
+  color: var(--signal-text);
 }
 
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg);
+  background: var(--bg-deep);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -240,17 +272,17 @@ body {
 
 @media (max-width: 860px) {
   .section-frame {
-    padding: 68px 0;
+    padding: 64px 0;
   }
 
   .container {
-    padding: 0 18px;
+    padding: 0 20px;
   }
 
   .section-header {
     grid-template-columns: 1fr;
     align-items: start;
-    gap: 14px;
+    gap: 16px;
     margin-bottom: 32px;
   }
 }

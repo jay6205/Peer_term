@@ -1,6 +1,6 @@
 .cmp-matrix {
   overflow-x: auto;
-  background: var(--bg-elevated);
+  background: var(--bg-panel);
 }
 
 .cmp-head,
@@ -12,23 +12,22 @@
 }
 
 .cmp-head {
-  background: var(--bg-panel);
+  background: var(--bg-raised);
   border-bottom: 1px solid var(--line);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-size: 0.75rem;
+  font-weight: 500;
   color: var(--ink-dim);
 }
 
 .cmp-head > div,
 .cmp-row > div {
-  padding: 15px 18px;
+  padding: 16px 20px;
 }
 
 .cmp-row {
   border-bottom: 1px solid var(--line);
-  transition: background 0.18s ease;
+  transition: background-color var(--t-fast) var(--ease-out);
 }
 
 .cmp-row:last-child {
@@ -36,12 +35,12 @@
 }
 
 .cmp-row:hover {
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(238, 240, 245, 0.02);
 }
 
 .cmp-col-feature {
-  font-size: 0.9rem;
-  font-weight: 500;
+  font-size: 0.9375rem;
+  font-weight: 400;
   color: var(--ink);
 }
 
@@ -50,34 +49,30 @@
 }
 
 .cmp-col--pt {
-  background: rgba(52, 211, 153, 0.05);
-  border-left: 1px solid var(--signal-dim);
-  border-right: 1px solid var(--signal-dim);
+  background: rgba(238, 240, 245, 0.025);
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
 }
 
 .cmp-head .cmp-col--pt {
-  color: var(--signal);
+  color: var(--ink);
 }
 
 .cmp-badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 8px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  padding: 4px 9px;
-  border-radius: 3px;
+  font-size: 0.75rem;
 }
 
 .cmp-badge--yes {
-  color: var(--signal-bright);
-  background: rgba(52, 211, 153, 0.1);
+  color: var(--ink-muted);
 }
 
 .cmp-badge--yes.is-primary {
-  background: var(--signal-dim);
-  border: 1px solid var(--signal-line);
-  font-weight: 700;
+  color: var(--signal-text);
+  font-weight: 500;
 }
 
 .cmp-badge--no {
@@ -86,5 +81,4 @@
 
 .cmp-badge--partial {
   color: var(--amber);
-  background: var(--amber-dim);
 }

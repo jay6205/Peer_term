@@ -32,10 +32,10 @@ const INITIAL_MODULES = [
     id: 'e2ee',
     cat: 'security',
     code: 'MOD-01',
-    title: 'Client-Side AES-256-GCM',
-    metric: 'ZERO KNOWLEDGE',
+    title: 'Client-side AES-256-GCM',
+    metric: 'Zero knowledge',
     icon: Lock,
-    summary: 'Keys are generated in your browser Web Crypto API via ephemeral ECDH P-256. Never leaves endpoints.',
+    summary: 'Keys are generated in your browser Web Crypto API via ephemeral ECDH P-256 and never leave endpoints.',
     detail:
       'Every frame uses a unique 12-byte IV with authenticated encryption. Even if the relay server is subpoenaed or compromised, captured packets remain indistinguishable from random noise.',
     cliFlag: 'Enabled by default (cannot be disabled)',
@@ -45,19 +45,19 @@ const INITIAL_MODULES = [
     cat: 'network',
     code: 'MOD-02',
     title: 'Direct WebRTC DataChannels',
-    metric: '<10MS LAN RTT',
+    metric: '<10 ms LAN RTT',
     icon: Globe,
     summary: 'Automatic ICE/STUN NAT traversal with zero-drop failover to encrypted WSS over port 443.',
     detail:
-      'On local networks or routable peers, packets skip the relay completely for near-native responsiveness. Under symmetric corporate NATs, PeerTerm fails over seamlessly without restarting your PTY.',
+      'On local networks or routable peers, packets skip the relay completely for near-native responsiveness. Under symmetric corporate NATs, PeerTerm fails over without restarting your PTY.',
     cliFlag: 'npx peer-term --relay wss://custom.internal',
   },
   {
     id: 'zero-install',
     cat: 'controls',
     code: 'MOD-03',
-    title: 'Zero Viewer Installation',
-    metric: 'ANY BROWSER',
+    title: 'Zero viewer installation',
+    metric: 'Any browser',
     icon: Terminal,
     summary: 'No SSH client, no public keys, no accounts. Viewers open a URL on desktop, iPad, or phone.',
     detail:
@@ -68,10 +68,10 @@ const INITIAL_MODULES = [
     id: 'readonly',
     cat: 'controls',
     code: 'MOD-04',
-    title: 'Live Permission Toggling',
-    metric: 'ON-THE-FLY RW/RO',
+    title: 'Live permission toggling',
+    metric: 'On-the-fly RW/RO',
     icon: Eye,
-    summary: 'Switch active viewers between Interactive and View-Only instantly without dropping sessions.',
+    summary: 'Switch active viewers between Interactive and View-Only immediately without dropping sessions.',
     detail:
       'Hand control to a teammate while debugging a crash, then flip back to Read-Only the moment you inspect sensitive config files—enforced directly at the host PTY input gate.',
     cliFlag: 'Host control: r <session-code>',
@@ -80,20 +80,20 @@ const INITIAL_MODULES = [
     id: 'userspace',
     cat: 'security',
     code: 'MOD-05',
-    title: 'Strict User-Space PTY',
-    metric: 'NO SUDO / ROOT',
+    title: 'Strict user-space PTY',
+    metric: 'No sudo or root',
     icon: Cpu,
     summary: 'Runs strictly inside your current shell permissions across macOS, Linux, and Windows.',
     detail:
-      'No kernel modules, no background daemons, no open inbound firewall ports. Closing the host CLI terminates the PTY and destroys all ephemeral session keys immediately.',
+      'No kernel modules, no background daemons, no open inbound firewall ports. Closing the host CLI terminates the PTY and destroys all ephemeral session keys.',
     cliFlag: 'npx peer-term (macOS / Linux / Win)',
   },
   {
     id: 'uploads',
     cat: 'network',
     code: 'MOD-06',
-    title: '100MB Encrypted File Drop',
-    metric: 'CHUNKED E2EE',
+    title: '100 MB encrypted file drop',
+    metric: 'Chunked E2EE',
     icon: UploadCloud,
     summary: 'Drag files straight into the viewer to stream AES-GCM encrypted chunks to the host.',
     detail:
@@ -103,10 +103,10 @@ const INITIAL_MODULES = [
 ];
 
 const CATEGORIES = [
-  { id: 'all', label: 'ALL MODULES' },
-  { id: 'security', label: 'SECURITY' },
-  { id: 'network', label: 'NETWORK' },
-  { id: 'controls', label: 'CONTROLS' },
+  { id: 'all', label: 'All modules' },
+  { id: 'security', label: 'Security' },
+  { id: 'network', label: 'Network' },
+  { id: 'controls', label: 'Controls' },
 ];
 
 export default function CapabilitiesDeck() {
@@ -134,9 +134,9 @@ export default function CapabilitiesDeck() {
     const scope = createScope({ root: sectionRef }).add(() => {
       animate('.deck-reveal', {
         opacity: [0, 1],
-        y: [28, 0],
-        delay: stagger(70),
-        duration: 720,
+        y: [24, 0],
+        delay: stagger(65),
+        duration: 680,
         ease: 'outExpo',
         autoplay: onScroll({
           target: sectionRef.current,
@@ -147,10 +147,10 @@ export default function CapabilitiesDeck() {
 
     if (gridRef.current) {
       layoutRef.current = createLayout(gridRef.current, {
-        duration: 520,
+        duration: 500,
         ease: 'outExpo',
-        enterFrom: { opacity: 0, transform: 'scale(0.92)' },
-        leaveTo: { opacity: 0, transform: 'scale(0.9)' },
+        enterFrom: { opacity: 0, transform: 'scale(0.94)' },
+        leaveTo: { opacity: 0, transform: 'scale(0.92)' },
       });
     }
 
@@ -240,16 +240,16 @@ export default function CapabilitiesDeck() {
           if (hashRef.current) {
             animate(hashRef.current, {
               textContent: scrambleText({
-                text: 'SHA256: 9F2E...A41C · SAVED TO ~/uploads/',
-                chars: '0-9A-F',
+                text: 'SHA-256: 9f2e...a41c · Saved to ~/uploads/',
+                chars: '0-9a-f',
                 revealRate: 55,
                 settleDuration: 220,
               }),
             });
           }
           animate(zone, {
-            scale: [1, 1.03, 1],
-            duration: 420,
+            scale: [1, 1.02, 1],
+            duration: 380,
             ease: createSpring({ stiffness: 280, damping: 14 }),
           });
         },
@@ -258,7 +258,7 @@ export default function CapabilitiesDeck() {
 
     const drag = createDraggable(chip, {
       container: arena,
-      containerPadding: 10,
+      containerPadding: 12,
       releaseEase: createSpring({ stiffness: 210, damping: 17 }),
       cursor: { onHover: 'grab', onGrab: 'grabbing' },
       onDrag: () => {
@@ -274,7 +274,7 @@ export default function CapabilitiesDeck() {
         animate(chip, {
           x: 0,
           y: 0,
-          duration: 600,
+          duration: 560,
           ease: createSpring({ stiffness: 180, damping: 16 }),
           onComplete: () => drag.reset(),
         });
@@ -293,8 +293,8 @@ export default function CapabilitiesDeck() {
       <div className="container">
         <div className="section-header deck-reveal">
           <div>
-            <div className="eyebrow">03 // MODULAR CAPABILITIES · AUTOLAYOUT</div>
-            <h2 className="section-heading">Built like a CLI tool, not a bloatware suite.</h2>
+            <div className="eyebrow">03 · Capabilities</div>
+            <h2 className="section-heading">Built like a CLI tool, not a suite</h2>
           </div>
 
           <div className="deck-toolbar">
@@ -313,8 +313,8 @@ export default function CapabilitiesDeck() {
               ))}
             </div>
             <button type="button" className="btn-ghost shuffle-btn" onClick={handleShuffle}>
-              <Shuffle size={14} />
-              <span>Shuffle Grid</span>
+              <Shuffle size={16} strokeWidth={1.5} />
+              <span>Shuffle grid</span>
             </button>
           </div>
         </div>
@@ -328,24 +328,29 @@ export default function CapabilitiesDeck() {
               <article
                 key={mod.id}
                 data-layout-id={mod.id}
+                tabIndex={0}
+                aria-expanded={isExpanded}
                 className={`deck-card panel-tech ${isExpanded ? 'is-expanded' : ''}`}
                 onClick={() => toggleExpand(mod.id)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleExpand(mod.id);
+                  }
+                }}
               >
                 <div className="deck-card-head">
                   <div className="deck-id-group">
                     <span className="deck-icon-box">
-                      <Icon size={16} />
+                      <Icon size={16} strokeWidth={1.5} />
                     </span>
-                    <span className="deck-code">{mod.code}</span>
-                    <span className="deck-metric">{mod.metric}</span>
+                    <span className="deck-code tabular">{mod.code}</span>
+                    <span className="deck-sep">·</span>
+                    <span className="deck-metric tabular">{mod.metric}</span>
                   </div>
-                  <button
-                    type="button"
-                    className="deck-expand-btn"
-                    aria-label={isExpanded ? 'Collapse module' : 'Expand module'}
-                  >
-                    {isExpanded ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
-                  </button>
+                  <span className="deck-expand-btn" aria-hidden="true">
+                    {isExpanded ? <Minimize2 size={16} strokeWidth={1.5} /> : <Maximize2 size={16} strokeWidth={1.5} />}
+                  </span>
                 </div>
 
                 <h3 className="deck-title">{mod.title}</h3>
@@ -367,21 +372,21 @@ export default function CapabilitiesDeck() {
         {/* Interactive Draggable Encrypted File Drop Sandbox */}
         <div className="drop-sandbox panel-tech deck-reveal">
           <div className="drop-sandbox-head">
-            <span className="mono">TRY ENCRYPTED DRAG-AND-DROP TRANSFER</span>
-            <span className="mono text-signal">MAX 100 MB · 64KB AES-GCM CHUNKS</span>
+            <span className="mono">Encrypted file drop</span>
+            <span className="mono text-signal tabular">Up to 100 MB · 64 KB AES-GCM chunks</span>
           </div>
 
           <div ref={dropArenaRef} className="drop-arena">
             <div ref={fileChipRef} className="draggable-file-chip">
-              <GripHorizontal size={14} className="chip-grip" />
-              <FileArchive size={18} className="text-signal" />
+              <GripHorizontal size={16} strokeWidth={1.5} className="chip-grip" />
+              <FileArchive size={16} strokeWidth={1.5} className="text-signal" />
               <div className="file-chip-meta">
                 <strong>prod-bundle.tar.gz</strong>
-                <span>42.4 MB · Drag me →</span>
+                <span className="tabular">42.4 MB · Drag to target</span>
               </div>
             </div>
 
-            <div className="drop-arrow-hint mono">DRAG CHIP INTO HOST TARGET →</div>
+            <div className="drop-arrow-hint mono">Drag bundle into host target →</div>
 
             <div
               ref={dropZoneRef}
@@ -389,23 +394,23 @@ export default function CapabilitiesDeck() {
                 uploadState.status === 'done' ? 'is-done' : ''
               }`}
             >
-              <FolderInput size={20} className={overTarget || uploadState.status === 'done' ? 'text-signal' : ''} />
-              <div className="drop-target-copy">
+              <FolderInput size={16} strokeWidth={1.5} className={overTarget || uploadState.status === 'done' ? 'text-signal' : ''} />
+              <div className="drop-target-copy tabular">
                 <strong>
                   {overTarget
-                    ? 'Release to Encrypt & Stream'
+                    ? 'Release to encrypt & stream'
                     : uploadState.status === 'uploading'
                       ? `Encrypting chunks... ${uploadState.progress}%`
                       : uploadState.status === 'done'
-                        ? 'Transfer Verified (42.4 MB)'
-                        : 'HOST ~/peerterm-uploads/'}
+                        ? 'Transfer verified (42.4 MB)'
+                        : 'Host ~/peerterm-uploads/'}
                 </strong>
                 <span ref={hashRef} className="mono">
                   {uploadState.status === 'idle'
                     ? 'Awaiting encrypted DataChannel payload'
                     : uploadState.status === 'uploading'
                       ? 'AES-256-GCM · Streaming binary frames'
-                      : 'SHA256: 9F2E...A41C · SAVED TO ~/uploads/'}
+                      : 'SHA-256: 9f2e...a41c · Saved to ~/uploads/'}
                 </span>
               </div>
 
