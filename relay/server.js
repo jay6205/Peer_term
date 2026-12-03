@@ -24,6 +24,9 @@ import {
   generateSessionCode,
   resolveTrustedProxies,
   getClientIp,
+  buildCspPolicy,
+  applySecurityHeaders,
+  escapeHtml,
 } from './helpers.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -483,12 +486,21 @@ const CLIENT_DIR = process.env.CLIENT_DIR || (
     : path.join(__dirname, '..', 'client')
 );
 
+const FALLBACK_GTAG_SCRIPT = `
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-5GV9ENEL65');
+  `;
+const FALLBACK_GTAG_HASH = crypto
+  .createHash('sha256')
+  .update(FALLBACK_GTAG_SCRIPT, 'utf8')
+  .digest('base64');
+
 const server = http.createServer((req, res) => {
   // Supply-chain and browser security headers
-  res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('X-Frame-Options', 'DENY');
-  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-  res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; connect-src *;");
+  applySecurityHeaders(res);
 
   // Health check endpoint
   if (req.url === '/health') {
@@ -537,19 +549,20 @@ const server = http.createServer((req, res) => {
     if (err) {
       // If index.html is missing, serve the minimal landing page
       if (pathname === '/' || pathname === '/index.html') {
+        const relayTarget = req.headers.host
+          ? `${req.socket?.encrypted ? 'wss' : 'ws'}://${escapeHtml(req.headers.host)}`
+          : 'this server';
+        res.setHeader(
+          'Content-Security-Policy',
+          buildCspPolicy({ extraScriptSrc: [`'sha256-${FALLBACK_GTAG_HASH}'`] })
+        );
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
         res.end(`<!DOCTYPE html>
 <html lang="en">
 <head>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-5GV9ENEL65"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-5GV9ENEL65');
-  </script>
+  <script>${FALLBACK_GTAG_SCRIPT}</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PeerTerm Relay</title>
@@ -576,6 +589,7 @@ const server = http.createServer((req, res) => {
     }
     a { color: #60a5fa; text-decoration: none; }
     a:hover { text-decoration: underline; }
+    .footer-links { margin-top: 1.5rem; font-size: 0.85rem; }
   </style>
 </head>
 <body>
@@ -583,8 +597,8 @@ const server = http.createServer((req, res) => {
     <h1>⚡ PeerTerm</h1>
     <span class="badge">● Relay Online</span>
     <p>This relay server is running and accepting connections.</p>
-    <p>Connect your host agent with:<br><code>--relay ${req.headers.host ? (req.connection.encrypted ? 'wss' : 'ws') + '://' + req.headers.host : 'this server'}</code></p>
-    <p style="margin-top:1.5rem; font-size:0.85rem;">
+    <p>Connect your host agent with:<br><code>--relay ${relayTarget}</code></p>
+    <p class="footer-links">
       <a href="https://peerterm.dhananjaybalekar.in/">Learn more</a> &middot; <a href="/health">Health Check</a>
     </p>
   </div>

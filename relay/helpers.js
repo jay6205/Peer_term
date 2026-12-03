@@ -115,3 +115,59 @@ export function getClientIp(req, proxies = []) {
 
   return directIp;
 }
+
+const XTERM_SCRIPT_URL = 'https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/lib/xterm.min.js';
+const XTERM_FIT_SCRIPT_URL = 'https://cdn.jsdelivr.net/npm/@xterm/addon-fit@0.10.0/lib/addon-fit.min.js';
+const XTERM_STYLE_URL = 'https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/css/xterm.min.css';
+
+/**
+ * Build the HTTP Content-Security-Policy header value for the relay server.
+ * Disallows 'unsafe-inline' in script-src, pins xterm CDN asset paths, and
+ * enforces frame-ancestors 'none', object-src 'none', base-uri 'self', and form-action 'self'.
+ */
+export function buildCspPolicy({ extraScriptSrc = [] } = {}) {
+  const scriptSrc = [
+    "'self'",
+    XTERM_SCRIPT_URL,
+    XTERM_FIT_SCRIPT_URL,
+    'https://www.googletagmanager.com',
+    ...extraScriptSrc,
+  ].join(' ');
+
+  return [
+    "default-src 'self'",
+    `script-src ${scriptSrc}`,
+    `style-src 'self' 'unsafe-inline' ${XTERM_STYLE_URL} https://fonts.googleapis.com`,
+    "font-src 'self' https://fonts.gstatic.com",
+    "img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com",
+    "connect-src 'self' ws: wss: https:",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+  ].join('; ') + ';';
+}
+
+/**
+ * Apply browser supply-chain and security headers to an HTTP response.
+ */
+export function applySecurityHeaders(res, { extraScriptSrc = [] } = {}) {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Content-Security-Policy', buildCspPolicy({ extraScriptSrc }));
+}
+
+/**
+ * Escape HTML special characters for safe interpolation into fallback responses.
+ */
+export function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  }[ch]));
+}
+

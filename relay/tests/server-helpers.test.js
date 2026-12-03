@@ -13,6 +13,9 @@ import {
   ipv4ToInt,
   isTrustedProxy,
   getClientIp,
+  buildCspPolicy,
+  applySecurityHeaders,
+  escapeHtml,
 } from '../helpers.js';
 
 // ─── parsePositiveInt ────────────────────────────────────────────────────────
@@ -184,3 +187,55 @@ describe('trusted proxy configuration and IP resolution', () => {
     assert.strictEqual(getClientIp(trustedReq, prodProxies), '127.0.0.1');
   });
 });
+
+// ─── Browser supply-chain & security headers ────────────────────────────────
+
+describe('buildCspPolicy and applySecurityHeaders', () => {
+  it('sets all required security headers including frame protections', () => {
+    const headers = new Map();
+    const mockRes = {
+      setHeader(name, value) {
+        headers.set(name, value);
+      },
+    };
+
+    applySecurityHeaders(mockRes);
+
+    assert.strictEqual(headers.get('X-Content-Type-Options'), 'nosniff');
+    assert.strictEqual(headers.get('X-Frame-Options'), 'DENY');
+    assert.strictEqual(headers.get('Referrer-Policy'), 'strict-origin-when-cross-origin');
+
+    const csp = headers.get('Content-Security-Policy');
+    assert.ok(csp, 'Content-Security-Policy header must be set');
+    assert.match(csp, /default-src 'self'/);
+    assert.match(csp, /frame-ancestors 'none'/);
+    assert.match(csp, /object-src 'none'/);
+    assert.match(csp, /base-uri 'self'/);
+    assert.match(csp, /form-action 'self'/);
+  });
+
+  it('disallows unsafe-inline in script-src and pins xterm CDN asset paths', () => {
+    const csp = buildCspPolicy();
+    const scriptDirective = csp.split(';').map(d => d.trim()).find(d => d.startsWith('script-src '));
+    assert.ok(scriptDirective);
+    assert.ok(!scriptDirective.includes("'unsafe-inline'"), 'script-src must not allow unsafe-inline');
+    assert.ok(scriptDirective.includes('https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/lib/xterm.min.js'));
+    assert.ok(scriptDirective.includes('https://cdn.jsdelivr.net/npm/@xterm/addon-fit@0.10.0/lib/addon-fit.min.js'));
+    assert.ok(!/script-src[^;]*\shttps:\/\/cdn\.jsdelivr\.net(?:\s|;|$)/.test(csp));
+  });
+
+  it('supports optional extra script-src hashes for fallback HTML without enabling unsafe-inline', () => {
+    const csp = buildCspPolicy({ extraScriptSrc: ["'sha256-abc123='"] });
+    const scriptDirective = csp.split(';').map(d => d.trim()).find(d => d.startsWith('script-src '));
+    assert.ok(scriptDirective.includes("'sha256-abc123='"));
+    assert.ok(!scriptDirective.includes("'unsafe-inline'"));
+  });
+
+  it('escapeHtml escapes HTML metacharacters', () => {
+    assert.strictEqual(
+      escapeHtml('<script>"test"&\'host\'</script>'),
+      '&lt;script&gt;&quot;test&quot;&amp;&#39;host&#39;&lt;/script&gt;'
+    );
+  });
+});
+
