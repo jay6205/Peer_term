@@ -193,3 +193,18 @@ describe('client/index.html supply-chain hardening', () => {
   });
 });
 
+// ─── Client JS DOM XSS hardening (client/app.js) ─────────────────────────────
+
+describe('client/app.js DOM sink hardening', () => {
+  const appJs = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
+
+  it('uses textContent for showToast and avoids non-empty innerHTML assignments', () => {
+    assert.match(appJs, /msgEl\.textContent\s*=\s*safeMessage/);
+
+    const innerHtmlMatches = [...appJs.matchAll(/\.innerHTML\s*=\s*([^;\n]+)/g)];
+    assert.strictEqual(innerHtmlMatches.length, 1);
+    assert.strictEqual(innerHtmlMatches[0][1].trim(), "''");
+  });
+});
+
+

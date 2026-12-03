@@ -35,6 +35,7 @@
 
     function showToast(message, type = 'info', duration = 4000) {
       const safeMessage = String(message ?? '');
+      const safeType = ['info', 'success', 'warning', 'error'].includes(type) ? type : 'info';
 
       // Deduplicate: skip if same message is already visible
       const existing = toastContainer.querySelectorAll('.toast:not(.removing)');
@@ -43,7 +44,7 @@
       }
 
       const el = document.createElement('div');
-      el.className = `toast toast-${type}`;
+      el.className = `toast toast-${safeType}`;
       el.dataset.msg = safeMessage;
 
       const msgEl = document.createElement('span');
@@ -350,7 +351,7 @@
     }
 
     function showError(msg) {
-      errorMsg.textContent = msg;
+      errorMsg.textContent = String(msg ?? '');
       errorMsg.classList.add('visible');
     }
 
@@ -381,29 +382,56 @@
       return new Promise((resolve) => {
         const overlay = document.createElement('div');
         overlay.className = 'fingerprint-overlay';
-        overlay.innerHTML = `
-          <div class="fingerprint-dialog" role="dialog" aria-modal="true" aria-labelledby="fingerprint-title">
-            <h2 id="fingerprint-title">Verify host fingerprint</h2>
-            <p>Ask the host to read their fingerprint before terminal access starts.</p>
-            <div class="fingerprint-code">${fingerprint}</div>
-            <div class="fingerprint-actions">
-              <button type="button" class="fingerprint-confirm">I verified it matches</button>
-              <button type="button" class="fingerprint-cancel">Disconnect</button>
-            </div>
-          </div>
-        `;
+
+        const dialog = document.createElement('div');
+        dialog.className = 'fingerprint-dialog';
+        dialog.setAttribute('role', 'dialog');
+        dialog.setAttribute('aria-modal', 'true');
+        dialog.setAttribute('aria-labelledby', 'fingerprint-title');
+
+        const title = document.createElement('h2');
+        title.id = 'fingerprint-title';
+        title.textContent = 'Verify host fingerprint';
+
+        const desc = document.createElement('p');
+        desc.textContent = 'Ask the host to read their fingerprint before terminal access starts.';
+
+        const codeEl = document.createElement('div');
+        codeEl.className = 'fingerprint-code';
+        codeEl.textContent = String(fingerprint ?? '');
+
+        const actions = document.createElement('div');
+        actions.className = 'fingerprint-actions';
+
+        const confirmBtn = document.createElement('button');
+        confirmBtn.type = 'button';
+        confirmBtn.className = 'fingerprint-confirm';
+        confirmBtn.textContent = 'I verified it matches';
+
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.className = 'fingerprint-cancel';
+        cancelBtn.textContent = 'Disconnect';
+
+        actions.appendChild(confirmBtn);
+        actions.appendChild(cancelBtn);
+        dialog.appendChild(title);
+        dialog.appendChild(desc);
+        dialog.appendChild(codeEl);
+        dialog.appendChild(actions);
+        overlay.appendChild(dialog);
 
         const finish = (verified) => {
           closeFingerprintPrompt();
           resolve(verified);
         };
 
-        overlay.querySelector('.fingerprint-confirm').addEventListener('click', () => finish(true));
-        overlay.querySelector('.fingerprint-cancel').addEventListener('click', () => finish(false));
+        confirmBtn.addEventListener('click', () => finish(true));
+        cancelBtn.addEventListener('click', () => finish(false));
 
         fingerprintPromptEl = overlay;
         document.body.appendChild(overlay);
-        overlay.querySelector('.fingerprint-confirm').focus();
+        confirmBtn.focus();
       });
     }
 
