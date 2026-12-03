@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import {
   animate,
   createAnimatable,
   createScope,
-  createSpring,
   onScroll,
   scrambleText,
   stagger,
@@ -13,17 +12,15 @@ import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import { trackLandingEvent, useSectionTracking } from '../utils/analytics';
 import '../styles/CTA.css';
 
-const COLS = 14;
-const ROWS = 5;
-const TOTAL_DOTS = COLS * ROWS;
+const P2PMesh3D = lazy(() => import('./P2PMesh3D'));
 
 export default function CTA() {
   const sectionRef = useRef(null);
-  const gridRef = useRef(null);
   const magneticRef = useRef(null);
   const copyValRef = useRef(null);
   const [copied, setCopied] = useState(false);
   const [ripples, setRipples] = useState(0);
+  const [commandPulse, setCommandPulse] = useState(0);
   const rippleTrackedRef = useRef(false);
 
   useSectionTracking(sectionRef, 'bottom_cta');
@@ -75,35 +72,20 @@ export default function CTA() {
     };
   }, []);
 
-  // Interactive 2D Anime.js Stagger Ripple Grid
-  const triggerRipple = (originIndex) => {
-    const grid = gridRef.current;
-    if (!grid) return;
+  const handleMeshPulse = useCallback((originIndex) => {
     setRipples((r) => r + 1);
     if (!rippleTrackedRef.current) {
       rippleTrackedRef.current = true;
       trackLandingEvent('mesh_ripple', { origin_index: originIndex });
     }
-
-    const dots = grid.querySelectorAll('.mesh-dot');
-    animate(dots, {
-      scale: [
-        { to: 1.7, duration: 180, ease: 'outQuad' },
-        { to: 1, duration: 520, ease: createSpring({ stiffness: 200, damping: 14 }) },
-      ],
-      backgroundColor: [
-        { to: '#34d399', duration: 160 },
-        { to: '#212633', duration: 600 },
-      ],
-      delay: stagger(42, { grid: [COLS, ROWS], from: originIndex }),
-    });
-  };
+  }, []);
 
   const handleCopy = () => {
     navigator.clipboard?.writeText('npx peer-term');
     trackLandingEvent('copy_command', { location: 'bottom_cta', command: 'npx peer-term' });
     setCopied(true);
-    triggerRipple(Math.floor(TOTAL_DOTS / 2));
+    setRipples((r) => r + 1);
+    setCommandPulse((c) => c + 1);
 
     if (copyValRef.current) {
       animate(copyValRef.current, {
@@ -139,8 +121,8 @@ export default function CTA() {
             <div className="eyebrow">READY TO CONNECT</div>
             <h2 className="section-heading">Start a session in one command</h2>
             <p className="section-lead">
-              Open source, zero signups, end-to-end encrypted. Click any node in the mesh to trace
-              a signal across peers.
+              Open source, zero signups, end-to-end encrypted. Drag the 3D peer topology or click
+              any node to trace an encrypted pulse across the mesh.
             </p>
 
             <div className="cta-buttons">
@@ -166,23 +148,25 @@ export default function CTA() {
             </div>
           </div>
 
-          <div className="mesh-panel">
-            <div className="mesh-header mono">
-              <span>P2P node mesh · Click any node</span>
-              <span className="text-signal tabular">Pulses: {String(ripples).padStart(2, '0')}</span>
+          <div className="mesh-scope">
+            <div className="mesh-scope-meta mono" aria-hidden="true">
+              <span className="mesh-scope-tag">
+                <span className="mesh-scope-live" />
+                P2P TOPOLOGY
+              </span>
+              <span className="text-signal tabular">PULSES {String(ripples).padStart(2, '0')}</span>
             </div>
-            <div ref={gridRef} className="mesh-grid">
-              {Array.from({ length: TOTAL_DOTS }).map((_, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  className="mesh-dot-btn"
-                  aria-label={`Trigger node ripple ${i + 1}`}
-                  onClick={() => triggerRipple(i)}
-                >
-                  <span className="mesh-dot" />
-                </button>
-              ))}
+
+            <div className="mesh-stage-wrap">
+              <Suspense
+                fallback={
+                  <div className="mesh-3d-fallback mono">
+                    <span>Initializing 3D peer topology…</span>
+                  </div>
+                }
+              >
+                <P2PMesh3D externalPulseSignal={commandPulse} onPulse={handleMeshPulse} />
+              </Suspense>
             </div>
           </div>
         </div>

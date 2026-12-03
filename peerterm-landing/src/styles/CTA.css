@@ -1,10 +1,19 @@
 .cta-box {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 32px;
-  padding: 32px;
-  background: var(--bg-panel);
+  grid-template-columns: 1.02fr 0.98fr;
+  gap: 24px;
+  padding: 28px 36px 24px;
+  background:
+    radial-gradient(circle at 76% 50%, rgba(52, 211, 153, 0.06) 0%, rgba(17, 20, 28, 0) 54%),
+    var(--bg-panel);
   align-items: center;
+  overflow: hidden;
+}
+
+.cta-copy {
+  position: relative;
+  z-index: 2;
+  padding: 8px 0;
 }
 
 .cta-copy .section-heading {
@@ -18,59 +27,141 @@
   margin-top: 24px;
 }
 
-.mesh-panel {
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-md);
-  background: var(--bg-deep);
-  overflow: hidden;
+/* Open orbital scope replacing the boxy inner rectangle */
+.mesh-scope {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 368px;
 }
 
-.mesh-header {
+.mesh-scope-meta {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px 16px;
-  background: var(--bg-raised);
-  border-bottom: 1px solid var(--line);
-  font-size: 0.75rem;
+  padding: 0 4px 6px;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
   color: var(--ink-dim);
+  pointer-events: none;
 }
 
-.mesh-grid {
-  display: grid;
-  grid-template-columns: repeat(14, 1fr);
-  gap: 4px;
-  padding: 16px;
+.mesh-scope-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
 }
 
-.mesh-dot-btn {
+.mesh-scope-live {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 8px var(--signal);
+}
+
+.mesh-stage-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+.mesh-3d-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  user-select: none;
+}
+
+.mesh-3d-canvas {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.mesh-3d-canvas:active {
+  cursor: grabbing;
+}
+
+.mesh-3d-stage.is-node-hovered .mesh-3d-canvas {
+  cursor: pointer;
+}
+
+.mesh-3d-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.mesh-3d-hud {
+  display: flex;
+  justify-content: center;
+  padding-top: 10px;
+  pointer-events: none;
+}
+
+.mesh-3d-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(7, 8, 13, 0.72);
+  border: 1px solid rgba(238, 240, 245, 0.08);
+  color: var(--ink-dim);
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  transition: border-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+
+.mesh-3d-pill.is-active {
+  border-color: var(--signal-line);
+  color: var(--ink);
+}
+
+.mesh-3d-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 8px var(--signal);
+}
+
+.mesh-3d-dot.is-relay {
+  background: var(--amber);
+  box-shadow: 0 0 8px var(--amber);
+}
+
+.mesh-3d-fallback {
   display: flex;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 1;
-  background: transparent;
-  border: none;
-  border-radius: var(--radius-xs);
-  cursor: pointer;
-  padding: 0;
-}
-
-.mesh-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  background: var(--bg-raised-hover);
-  transition: background-color var(--t-fast) var(--ease-out);
-  will-change: transform, background-color;
-}
-
-.mesh-dot-btn:hover .mesh-dot {
-  background: var(--signal);
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  font-size: 0.78rem;
+  color: var(--ink-dim);
+  text-align: center;
 }
 
 @media (max-width: 940px) {
   .cta-box {
     grid-template-columns: 1fr;
-    padding: 24px;
+    gap: 20px;
+    padding: 28px 24px 20px;
+    background:
+      radial-gradient(circle at 50% 76%, rgba(52, 211, 153, 0.06) 0%, rgba(17, 20, 28, 0) 56%),
+      var(--bg-panel);
+  }
+
+  .mesh-scope {
+    height: 320px;
   }
 }
