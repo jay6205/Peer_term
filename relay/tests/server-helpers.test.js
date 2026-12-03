@@ -4,6 +4,7 @@
 
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import path from 'node:path';
 import {
   parsePositiveInt,
   clampDuration,
@@ -16,6 +17,7 @@ import {
   buildCspPolicy,
   applySecurityHeaders,
   escapeHtml,
+  resolveStaticFilePath,
 } from '../helpers.js';
 
 // ─── parsePositiveInt ────────────────────────────────────────────────────────
@@ -238,4 +240,95 @@ describe('buildCspPolicy and applySecurityHeaders', () => {
     );
   });
 });
+
+// ─── Static file path resolution & containment ──────────────────────────────
+
+describe('resolveStaticFilePath', () => {
+  const clientDir = path.resolve('/var/www/peerterm');
+
+  it('serves index.html for / and /index.html with query strings', () => {
+    assert.deepStrictEqual(resolveStaticFilePath('/', clientDir), {
+      status: 200,
+      pathname: '/',
+      filePath: path.join(clientDir, 'index.html'),
+    });
+    assert.deepStrictEqual(resolveStaticFilePath('/index.html?code=123456', clientDir), {
+      status: 200,
+      pathname: '/index.html',
+      filePath: path.join(clientDir, 'index.html'),
+    });
+  });
+
+  it('resolves valid client assets inside clientDir', () => {
+    const res = resolveStaticFilePath('/app.js?v=1', clientDir);
+    assert.strictEqual(res.status, 200);
+    assert.strictEqual(res.pathname, '/app.js');
+    assert.strictEqual(res.filePath, path.join(clientDir, 'app.js'));
+  });
+
+  it('returns 400 on malformed percent-encoding instead of throwing', () => {
+    assert.deepStrictEqual(resolveStaticFilePath('/%c0%af', clientDir), {
+      status: 400,
+      error: 'Bad Request',
+    });
+    assert.deepStrictEqual(resolveStaticFilePath('/%E0%A4%A', clientDir), {
+      status: 400,
+      error: 'Bad Request',
+    });
+  });
+
+  it('returns 400 on null-byte poisoning or invalid non-string URLs', () => {
+    assert.deepStrictEqual(resolveStaticFilePath('/app.js%00.png', clientDir), {
+      status: 400,
+      error: 'Bad Request',
+    });
+    assert.deepStrictEqual(resolveStaticFilePath('', clientDir), {
+      status: 400,
+      error: 'Bad Request',
+    });
+    assert.deepStrictEqual(resolveStaticFilePath(null, clientDir), {
+      status: 400,
+      error: 'Bad Request',
+    });
+  });
+
+  it('blocks percent-encoded slash traversal with 403', () => {
+    assert.deepStrictEqual(resolveStaticFilePath('/..%2frelay/server.js', clientDir), {
+      status: 403,
+      error: 'Forbidden',
+    });
+    assert.deepStrictEqual(resolveStaticFilePath('/%2e%2e%2frelay/server.js', clientDir), {
+      status: 403,
+      error: 'Forbidden',
+    });
+    assert.deepStrictEqual(resolveStaticFilePath('/sub/%2e%2e%2f%2e%2e%2frelay/server.js', clientDir), {
+      status: 403,
+      error: 'Forbidden',
+    });
+  });
+
+  it('clamps literal dot-segments inside clientDir without escaping', () => {
+    const res = resolveStaticFilePath('/../relay/server.js', clientDir);
+    assert.strictEqual(res.status, 200);
+    assert.strictEqual(res.filePath, path.join(clientDir, 'relay', 'server.js'));
+    assert.ok(!path.relative(clientDir, res.filePath).startsWith('..'));
+
+    const dotRes = resolveStaticFilePath('/.', clientDir);
+    assert.strictEqual(dotRes.status, 200);
+    assert.strictEqual(dotRes.filePath, path.join(clientDir, 'index.html'));
+  });
+
+  it('does not confuse //host/path with protocol-relative hostnames', () => {
+    const res = resolveStaticFilePath('//styles.css', clientDir);
+    assert.strictEqual(res.status, 200);
+    assert.strictEqual(res.filePath, path.join(clientDir, 'styles.css'));
+  });
+
+  it('allows legitimate files whose names start with two dots inside clientDir', () => {
+    const res = resolveStaticFilePath('/..well-known.txt', clientDir);
+    assert.strictEqual(res.status, 200);
+    assert.strictEqual(res.filePath, path.join(clientDir, '..well-known.txt'));
+  });
+});
+
 

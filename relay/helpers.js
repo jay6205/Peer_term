@@ -3,6 +3,7 @@
  */
 
 import crypto from 'crypto';
+import path from 'path';
 
 /**
  * Parse a positive integer with fallback.
@@ -170,4 +171,51 @@ export function escapeHtml(value) {
     "'": '&#39;',
   }[ch]));
 }
+
+/**
+ * Safely parse a request URL and resolve a static file path strictly within `clientDir`.
+ * Returns `{ status: 200, pathname, filePath }` on success, or `{ status: 400 | 403, error }` on failure.
+ */
+export function resolveStaticFilePath(reqUrl, clientDir) {
+  if (typeof reqUrl !== 'string' || !reqUrl) {
+    return { status: 400, error: 'Bad Request' };
+  }
+
+  let pathname;
+  try {
+    // Prefix origin when reqUrl starts with '/' so '//host/path' is not treated as a protocol-relative URL
+    const parsed = reqUrl.startsWith('/')
+      ? new URL(`http://localhost${reqUrl}`)
+      : new URL(reqUrl);
+    pathname = decodeURIComponent(parsed.pathname);
+  } catch {
+    return { status: 400, error: 'Bad Request' };
+  }
+
+  // Reject null-byte poisoning
+  if (pathname.includes('\0')) {
+    return { status: 400, error: 'Bad Request' };
+  }
+
+  const baseDir = path.resolve(clientDir);
+
+  if (pathname === '/' || pathname === '/index.html') {
+    return { status: 200, pathname, filePath: path.join(baseDir, 'index.html') };
+  }
+
+  const relativePath = pathname.replace(/^[/\\]+/, '');
+  if (!relativePath) {
+    return { status: 200, pathname: '/', filePath: path.join(baseDir, 'index.html') };
+  }
+
+  const resolvedPath = path.resolve(baseDir, relativePath);
+  const rel = path.relative(baseDir, resolvedPath);
+
+  if (!rel || rel === '..' || rel.startsWith(`..${path.sep}`) || path.isAbsolute(rel)) {
+    return { status: 403, error: 'Forbidden' };
+  }
+
+  return { status: 200, pathname, filePath: resolvedPath };
+}
+
 

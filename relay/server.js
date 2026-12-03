@@ -27,6 +27,7 @@ import {
   buildCspPolicy,
   applySecurityHeaders,
   escapeHtml,
+  resolveStaticFilePath,
 } from './helpers.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -510,37 +511,14 @@ const server = http.createServer((req, res) => {
   }
 
   // Resolve the file to serve from the client directory
-  let pathname;
-  try {
-    pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
-  } catch {
-    res.writeHead(400, { 'Content-Type': 'text/plain' });
-    res.end('Bad Request');
+  const resolved = resolveStaticFilePath(req.url, CLIENT_DIR);
+  if (resolved.error) {
+    res.writeHead(resolved.status, { 'Content-Type': 'text/plain' });
+    res.end(resolved.error);
     return;
   }
 
-  // Reject null-byte poisoning
-  if (pathname.includes('\0')) {
-    res.writeHead(400, { 'Content-Type': 'text/plain' });
-    res.end('Bad Request');
-    return;
-  }
-
-  let filePath;
-  if (pathname === '/' || pathname === '/index.html') {
-    filePath = path.join(CLIENT_DIR, 'index.html');
-  } else {
-    // Sanitize: resolve and ensure the path stays strictly within CLIENT_DIR
-    const relativePath = pathname.replace(/^[/\\]+/, '');
-    const resolvedPath = path.resolve(CLIENT_DIR, relativePath);
-    const rel = path.relative(CLIENT_DIR, resolvedPath);
-    if (rel.startsWith('..') || path.isAbsolute(rel)) {
-      res.writeHead(403, { 'Content-Type': 'text/plain' });
-      res.end('Forbidden');
-      return;
-    }
-    filePath = resolvedPath;
-  }
+  const { pathname, filePath } = resolved;
 
   const ext = path.extname(filePath).toLowerCase();
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
